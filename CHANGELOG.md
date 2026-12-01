@@ -12,6 +12,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); the marketplace 
 
 ---
 
+## [marketplace 6.4.2] — 2026-11-30
+
+### Fixed
+- **`harness` `2.4.2`** — when a Codex grader can't run (it exits non-zero with no verdict: usage limit, expired login, service error), `/harness:loop-dev` now marks it `unavailable` instead of not clean. It reports the error, drops that grader for the rest of the run, and falls back to its Claude counterpart (`security` for `codex-security`, `code-review` for `codex-adversarial`). The PR body carries a `codex unavailable:` line. Before this, a live run that hit the Codex usage limit in round 3 used up the review rounds and stood down with no PR.
+
 ## [marketplace 6.4.1] — 2026-11-17
 
 ### Changed

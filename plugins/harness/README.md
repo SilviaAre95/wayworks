@@ -115,6 +115,12 @@ tracked, so a cloned repo cannot turn Codex on for you. It also blocks if
 1.0.6. Codex's sandbox stops writes, not reads, so it can read files outside
 the repo, and whatever it reads goes to OpenAI.
 
+If Codex can't run mid-loop (usage limit, expired login, service error),
+the loop reports it, drops that Codex grader for the run, and falls back to
+its Claude counterpart: `security` for `codex-security`, `code-review` for
+`codex-adversarial`. The PR body says which Codex graders were skipped and
+why. To keep Codex, re-run after the reset.
+
 ### `/harness:loop-deploy [--env prod|staging]`
 
 Deploys, watches the rollout, then verifies prod (health + smoke + error-rate)
