@@ -67,7 +67,7 @@ The opt-in `codex-adversarial` and `codex-security` graders depend on `openai/co
 - Clean means `verdict: approve` from `schemas/review-output.schema.json` (`approve` | `needs-attention`). A changed verdict vocabulary reads as not clean, so the loop stalls rather than stamps.
 - Codex runs in a `read-only` sandbox (`codex-companion.mjs`), which is what makes it a valid grader. Read-only stops writes, not reads: Codex can read files outside the repo, and repo content can steer it there. The Claude graders share that reach; what differs is that the reads leave for OpenAI. Not mitigated beyond the consent gate — restricting reads would need Codex's own sandbox to support it.
 - Consent comes from the untracked `.cc-dev.local.yaml` (`external_graders:`), never from the committed `.cc-dev.yaml`; the preflight blocks if the local file is tracked.
-- Readiness, checked by the preflight: `node` on PATH, `codex login status` exits 0, plugin `version` >= 1.0.6. It does not probe the script's flags or verdict schema; a changed interface fails at review time, closed.
+- Readiness, checked by the preflight: `node` on PATH, `codex login status` exits 0, plugin `version` >= 1.0.6. It does not probe quota, the script's flags or the verdict schema. Output with no verdict is not clean. But a non-zero exit with no verdict counts as *unavailable*: the loop drops that grader, falls back to its Claude counterpart, and names the skip in the PR body. So a changed interface that makes the script exit non-zero is skipped and reported, not blocked. That trade was chosen on 2026-11-30, after a live run hit the Codex usage limit in round 3.
 
 ### Frontmatter fields in use
 
