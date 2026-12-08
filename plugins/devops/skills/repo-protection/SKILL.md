@@ -17,6 +17,8 @@ Audit or apply baseline protection per: **$ARGUMENTS** (preset inferred from rep
    gh api repos/<owner>/<repo>/rulesets --jq '.[] | {id, name, enforcement}'
    gh api repos/<owner>/<repo>/actions/permissions/workflow
    gh api repos/<owner>/<repo>/vulnerability-alerts --silent && echo alerts-on
+   gh api -H 'X-GitHub-Api-Version: 2026-03-10' repos/<owner>/<repo>/actions/policies   # includes inherited org policies
+   gh api repos/<owner>/<repo>/contents/.github/workflows --jq '.[].path'   # read each; note which use pull_request_target
    ```
 
 2. **Find the real CI contexts.** A required status check is matched by *exact name*, and a required context nothing produces sits at "Expected — waiting for status to be reported" forever, blocking every PR. Derive them from what actually ran, not from the workflow file:
@@ -53,6 +55,7 @@ Audit or apply baseline protection per: **$ARGUMENTS** (preset inferred from rep
 | Required checks | — | <contexts> |
 | Secret scanning + push protection | disabled | enabled |
 | Vulnerability alerts + Dependabot | disabled | enabled |
+| `pull_request_target` workflows | <file: allowed / blocked / unknown> | — |
 
 **Bypass**: <who, and what they can bypass>
 **Watch out**: <renamed CI jobs strand required contexts; existing secret alerts; Dependabot will open PRs>
@@ -65,4 +68,4 @@ Audit or apply baseline protection per: **$ARGUMENTS** (preset inferred from rep
 - Never propose an empty `bypass_actors` unless a second maintainer can merge
 - `PUT /rulesets/<id>` replaces the whole rules array — read the existing ruleset and merge, never blind-write
 - Enabling secret scanning surfaces pre-existing secrets in history; push protection only blocks future pushes
-- Actions hardening (`default_workflow_permissions: read`, workflows cannot approve PRs) is separate from rulesets — check it, and flag `pull_request_target` workflows to `ci-pipeline`
+- Actions hardening (`default_workflow_permissions: read`, workflows cannot approve PRs) is separate from rulesets — check it, and flag `pull_request_target` workflows to `ci-pipeline`. On a public repo such a workflow is blocked outright since 2026-12-02 unless an Actions event policy allows that event *for that file* — a policy's `conditions.workflow_path` can cover other workflows only. Report an uncovered one as failing, not merely risky; if the policy read fails, report unknown, never "no policy"

@@ -59,13 +59,16 @@ length_accepted() {
     # written. See CHANGELOG marketplace 6.1.2.
     plugins/shared/skills/linear-update/SKILL.md) return 0 ;;
 
-    # 520 words. Its templates are already external (templates/ruleset-*.json)
+    # 520 words before 6.4.3. Its templates are already external (templates/ruleset-*.json)
     # and there is no commodity block left to extract — every step is a
     # distinct API operation with a named failure mode attached: a required
     # context that no job produces blocks every PR forever, an empty
     # bypass_actors locks a solo maintainer out of merging, and ruleset must be
-    # applied before settings because each depends on the one before. The 70
-    # words over the ceiling are those failure modes, not explanation.
+    # applied before settings because each depends on the one before. The
+    # words over the ceiling are those failure modes, not explanation. 607 since
+    # marketplace 6.4.3: the pull_request_target event-policy check (GitHub's
+    # 2026-12-02 default block) is one more API read with its own failure mode —
+    # a policy scoped to a different workflow file passes a blocked one.
     plugins/devops/skills/repo-protection/SKILL.md) return 0 ;;
 
     # 513 words, of which 132 are the output format — the shape of the artifact

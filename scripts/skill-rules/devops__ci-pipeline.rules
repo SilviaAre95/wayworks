@@ -6,3 +6,4 @@ a workflow checking out fork-controlled code is flagged high severity :: high se
 the dangerous pattern is a ref resolving to the PR head :: head\.\*|pull_request\.head
 executing what was checked out is what makes it exploitable :: executes what was checked out|lifecycle scripts
 quality gates are added to the pipeline :: quality gate
+public repos block the pull_request_target trigger unless an event policy allows it :: event policy

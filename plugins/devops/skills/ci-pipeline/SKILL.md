@@ -40,6 +40,8 @@ Generate or review a CI pipeline per: **$ARGUMENTS** (platform defaults to githu
 
    `actions/checkout` blocks this fetch by default as of 2026-07-20 (backported to all supported majors), so an affected workflow may now be *failing* rather than merely unsafe — say which one you're looking at.
 
+   Separately, since 2026-12-02 GitHub blocks the `pull_request_target` **trigger itself** by default on public repos: the run fails with an error annotation and nothing executes, however safe the workflow is. A workflow that passes the checks above and still needs the trigger also needs an Actions event policy (repo or org **Settings → Actions → Policies**) that allows `pull_request_target`, ideally scoped to that workflow file. Private and internal repos are unaffected; `workflow_run` is not blocked. See [Securely using pull_request_target](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target).
+
 ## Output Format
 
 Produce the CI config file(s):
