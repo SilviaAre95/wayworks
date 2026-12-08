@@ -12,6 +12,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); the marketplace 
 
 ---
 
+## [marketplace 6.4.4] — 2026-12-08
+
+### Changed
+- **`harness` `2.4.3`** — a new test pins `loop-dev-gate`'s free wait to `subagent` background tasks only. A running `monitor`, `MCP task`, `workflow`, `teammate` or `cloud session` still costs a review round. Since 2.1.329, Claude Code reports more task types in the `Stop` input than the gate counts, and that gap is deliberate: graders are subagents, so counting other tasks would give the agent more ways to pause unreviewed. `compatibility.md` records the full type list, and why 2.1.337's `background: false` skill key doesn't apply to wayworks (it only affects `context: fork` skills, and wayworks has none). Test and docs only; the gate itself is unchanged.
+
 ## [marketplace 6.4.3] — 2026-12-08
 
 ### Fixed
