@@ -1,0 +1,7 @@
+# Load-bearing rules for devops:repo-protection.
+
+required contexts come from observed check runs, not workflow YAML :: observed check runs
+an empty bypass_actors locks a solo maintainer out :: bypass_actors
+the audit reads Actions event policies :: actions/policies
+a policy scoped to other workflow files does not permit this one :: workflow_path
+an unpermitted pull_request_target workflow is reported as failing :: failing, not merely risky
