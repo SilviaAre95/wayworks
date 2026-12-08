@@ -316,12 +316,26 @@ for g in $(printf '%s' "$graders" | tr ',' ' '); do
       # Since Claude Code 2.1.323 the skill asks first outside auto/bypass mode.
       # loop-dev.md's allowed-tools grant lasts only for the turn the command ran
       # in; a re-review round in a later turn is denied unless settings allow it.
-      cfgdir="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
-      granted=""
-      for sf in "$DIR/.claude/settings.json" "$DIR/.claude/settings.local.json" "$cfgdir/settings.json"; do
-        [ -f "$sf" ] && jq -e '(.permissions.allow // []) | index("Skill(security-review)")' "$sf" >/dev/null 2>&1 && granted=1
-      done
-      [ -n "$granted" ] || warn "grader '$g': no Skill(security-review) in any settings allow list — outside auto/bypass mode, review rounds after the first are denied. Add it to .claude/settings.json permissions.allow (/harness:harness-init does)."
+      # Blocking, not warning: a denied security grader must stop the loop, never
+      # quietly leave the panel. deny and ask win over allow in any file.
+      if ! command -v jq >/dev/null 2>&1; then
+        err "grader '$g': jq is needed to read the settings allow list for Skill(security-review) — install jq"
+      else
+        cfgdir="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
+        sr_rule='. == "Skill" or . == "Skill(security-review)" or . == "Skill(security-review *)"'
+        granted=""; refused=""
+        for sf in "$DIR/.claude/settings.json" "$DIR/.claude/settings.local.json" "$cfgdir/settings.json" \
+                  "/Library/Application Support/ClaudeCode/managed-settings.json" "/etc/claude-code/managed-settings.json"; do
+          [ -f "$sf" ] || continue
+          jq -e "[(.permissions.deny // [])[], (.permissions.ask // [])[] | select($sr_rule)] | length > 0" "$sf" >/dev/null 2>&1 && refused="$sf"
+          jq -e "[(.permissions.allow // [])[] | select($sr_rule)] | length > 0" "$sf" >/dev/null 2>&1 && granted=1
+        done
+        if [ -n "$refused" ]; then
+          err "grader '$g': $refused denies or asks for Skill(security-review), which wins over any allow — the grader would be refused. Remove that rule, or remove $g from graders."
+        elif [ -z "$granted" ]; then
+          err "grader '$g': no settings allow list grants Skill(security-review) — outside auto/bypass mode every review round after the first is denied. Add \"Skill(security-review)\" to permissions.allow in .claude/settings.json (/harness:harness-init does), or remove $g from graders."
+        fi
+      fi
       ;;
     codex-adversarial|codex-security)
       # /codex:adversarial-review sets disable-model-invocation, so the loop

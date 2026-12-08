@@ -15,6 +15,8 @@ ok()  { echo "ok   - $*"; }
 bad() { echo "FAIL - $*"; fail=1; }
 
 TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
+# Never read the contributor's own Claude settings: the security-review check does.
+export CLAUDE_CONFIG_DIR="$TMP/cfg"; mkdir -p "$CLAUDE_CONFIG_DIR"
 
 # Fresh git repo with a main branch, so base resolution succeeds by default.
 newrepo() {
@@ -155,7 +157,6 @@ addorigin() {
   git -C "$1" fetch -q origin
   git -C "$1" remote set-head origin main
 }
-export CLAUDE_CONFIG_DIR="$TMP/cfg"; mkdir -p "$CLAUDE_CONFIG_DIR"
 d=$(newrepo bundled)
 echo "make check" > "$d/.cc-verify"
 printf 'graders: [code-review, security, security-review, bugs]\nbase: main\n' > "$d/.cc-dev.yaml"
@@ -173,21 +174,27 @@ echo "$OUT" | grep -qE "warn:.*security-review" \
   && bad "a granted security-review with origin/HEAD on base main gives no warning ($OUT)" \
   || ok "a granted security-review with origin/HEAD on base main gives no warning"
 
-# No allow rule anywhere: the arming turn's grant does not reach later rounds.
-rm "$d/.claude/settings.json"
-run "$d"
-{ [ "$RC" = "0" ] && echo "$OUT" | grep -q "no Skill(security-review) in any settings allow list"; } \
-  && ok "security-review without a settings allow rule warns without blocking" \
-  || bad "security-review without a settings allow rule warns without blocking (rc=$RC: $OUT)"
-printf '{"permissions":{"allow":["Skill(security-review)"]}}\n' > "$CLAUDE_CONFIG_DIR/settings.json"
-run "$d"
-echo "$OUT" | grep -q "no Skill(security-review)" \
-  && bad "a user-level allow rule counts" || ok "a user-level allow rule counts"
-printf '{"permissions":{"deny":["Skill(security-review)"]}}\n' > "$CLAUDE_CONFIG_DIR/settings.json"
-run "$d"
-echo "$OUT" | grep -q "no Skill(security-review)" \
-  && ok "a deny entry is not read as a grant" || bad "a deny entry is not read as a grant"
-rm "$CLAUDE_CONFIG_DIR/settings.json"
+# No allow rule anywhere: the arming turn's grant does not reach later rounds,
+# so a denied security grader would silently leave the panel. That blocks.
+U="$CLAUDE_CONFIG_DIR/settings.json"; PJ="$d/.claude/settings.json"
+srcase() { # <label> <want rc> <project json or -> <user json or ->
+  rm -f "$PJ" "$U"
+  [ "$3" = - ] || printf '%s\n' "$3" > "$PJ"; [ "$4" = - ] || printf '%s\n' "$4" > "$U"
+  run "$d"
+  [ "$RC" = "$2" ] && ok "$1" || bad "$1 (rc=$RC, wanted $2: $OUT)"
+}
+srcase "security-review with no allow rule blocks" 1 - -
+echo "$OUT" | grep -q "no settings allow list grants Skill(security-review)" \
+  && ok "  ...and says which rule to add" || bad "  ...and says which rule to add ($OUT)"
+srcase "a user-level allow rule counts" 0 - '{"permissions":{"allow":["Skill(security-review)"]}}'
+srcase "a bare Skill allow counts" 0 '{"permissions":{"allow":["Skill"]}}' -
+srcase "a Skill(security-review *) allow counts" 0 '{"permissions":{"allow":["Skill(security-review *)"]}}' -
+srcase "a deny entry alone is not a grant" 1 - '{"permissions":{"deny":["Skill(security-review)"]}}'
+srcase "a user deny beats a project allow" 1 '{"permissions":{"allow":["Skill(security-review)"]}}' '{"permissions":{"deny":["Skill(security-review)"]}}'
+srcase "a user ask beats a project allow" 1 '{"permissions":{"allow":["Skill(security-review)"]}}' '{"permissions":{"ask":["Skill"]}}'
+srcase "an allow for another skill does not count" 1 '{"permissions":{"allow":["Skill(code-review)"]}}' -
+srcase "a granted security-review passes again" 0 '{"permissions":{"allow":["Skill(security-review)"]}}' -
+rm -f "$U"
 
 # A base other than origin/HEAD's branch: the skill reviews a different range.
 git -C "$d" branch -q develop
