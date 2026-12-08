@@ -20,6 +20,7 @@
   },
   "permissions": {
     "defaultMode": "acceptEdits",
+    "allow": ["Skill(security-review)"],
     "deny": [
       "Bash(rm -rf:*)",
       "Bash(sudo:*)",
