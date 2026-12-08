@@ -12,6 +12,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); the marketplace 
 
 ---
 
+## [marketplace 6.4.5] — 2026-12-08
+
+### Fixed
+- **`harness` `2.4.4`** — since Claude Code 2.1.323, `/security-review` asks before it runs outside auto and bypass modes. A loop-dev grader subagent has nobody to answer, so in `default` or `acceptEdits` (the harness `build` tier) the `security-review` grader was denied, and the denial shows only in the grader's own report, not in the session's (checked live on 2.1.337). `loop-dev` now grants `Skill(security-review)`, which reaches foreground and background grader subagents, and `check-design-contract.sh` pins that grant. Step 5 also says a refused `security-review` grader is not clean. `compatibility.md` records the check, plus a caveat: the skill diffs `origin/HEAD...`, not loop-dev's `base`.
+
 ## [marketplace 6.4.4] — 2026-12-08
 
 ### Changed
