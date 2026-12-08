@@ -55,6 +55,7 @@ External-send MCP tools (email/comment posting) are gated by omission from `allo
   "Bash(git diff*)", "Bash(git log*)", "Bash(git push *)",
   "Bash(railway status*)", "Bash(railway logs*)", "Bash(railway variables)",
   "Bash(vercel ls*)", "Bash(vercel inspect*)",
-  "Read(*)", "Grep(*)", "Glob(*)"
+  "Read(*)", "Grep(*)", "Glob(*)",
+  "Skill(security-review)"
 ]
 ```

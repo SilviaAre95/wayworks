@@ -12,6 +12,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); the marketplace 
 
 ---
 
+## [marketplace 6.4.6] — 2026-12-08
+
+### Fixed
+- **`harness` `2.4.5`** — 2.4.4's `Skill(security-review)` grant in `loop-dev`'s `allowed-tools` lasts only for the turn the command ran in. In a live check on 2.1.337, a second grader dispatched in a later turn of the same session was denied again, so every re-review round lost its `security-review` grader outside auto and bypass modes. Now `harness-init` and `permission-policy.md` add `Skill(security-review)` to the project allow list, and a settings rule held across turns in the same check. The preflight blocks when no settings file allows it, or when any file denies or asks for it (those win over allow); it accepts `Skill`, `Skill(security-review)` and `Skill(security-review *)`, and reads managed settings too. The preflight also blocks when there is no `origin/HEAD`, since the skill diffs `origin/HEAD...` and would fail every round, and warns when `origin/HEAD` differs from `base`. In `loop-dev` step 5 a denied grader stays not clean and is never dropped. Only a setup-command error that repeats makes it `unavailable`, with a PR-body line. The grader also reports the range it reviewed. The contract test now covers the pinned grant.
+
 ## [marketplace 6.4.5] — 2026-12-08
 
 ### Fixed

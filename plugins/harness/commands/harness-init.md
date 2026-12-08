@@ -50,10 +50,11 @@ Set up the harness in the current project. Make each change visible and ask befo
      "Bash(npm run *)", "Bash(npm install*)", "Bash(npm test*)",
      "Bash(git add *)", "Bash(git commit *)", "Bash(git status*)",
      "Bash(git diff*)", "Bash(git log*)", "Bash(git push *)",
-     "Read(*)", "Grep(*)", "Glob(*)"
+     "Read(*)", "Grep(*)", "Glob(*)",
+     "Skill(security-review)"
    ]
    ```
-   Add project-specific deploy-tool reads (e.g. `Bash(railway status*)`) only if that tooling is present.
+   `Skill(security-review)` lets loop-dev's `security-review` grader run in every review round: since Claude Code 2.1.323 that bundled skill asks first outside auto and bypass modes, and loop-dev's own grant covers only its first turn. Add project-specific deploy-tool reads (e.g. `Bash(railway status*)`) only if that tooling is present.
 
 6. **Remind the user** that the universal floor (`deny`) and hard gates (`ask`) belong in `~/.claude/settings.json` (global), not the project — point them to `docs/reference/permission-policy.md` in the wayworks repo, and note that this command intentionally does not edit global settings.
 

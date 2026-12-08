@@ -15,6 +15,8 @@ ok()  { echo "ok   - $*"; }
 bad() { echo "FAIL - $*"; fail=1; }
 
 TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
+# Never read the contributor's own Claude settings: the security-review check does.
+export CLAUDE_CONFIG_DIR="$TMP/cfg"; mkdir -p "$CLAUDE_CONFIG_DIR"
 
 # Fresh git repo with a main branch, so base resolution succeeds by default.
 newrepo() {
@@ -147,9 +149,19 @@ run "$d"
 # block had no arm for them, so `security-review` fell through to "needs
 # whichever plugin provides it" and loop-dev step 1 sent the agent hunting for a
 # plugin that cannot exist — or halting the loop before it built anything.
+# security-review diffs origin/HEAD..., so the repo needs one; the allow rule
+# keeps re-review rounds from being denied. Both are checked further down.
+addorigin() {
+  git clone -q --bare "$1" "$1.git"
+  git -C "$1" remote add origin "$1.git"
+  git -C "$1" fetch -q origin
+  git -C "$1" remote set-head origin main
+}
 d=$(newrepo bundled)
 echo "make check" > "$d/.cc-verify"
 printf 'graders: [code-review, security, security-review, bugs]\nbase: main\n' > "$d/.cc-dev.yaml"
+addorigin "$d"
+mkdir -p "$d/.claude"; printf '{"permissions":{"allow":["Skill(security-review)"]}}\n' > "$d/.claude/settings.json"
 run "$d"
 { [ "$RC" = "0" ] && echo "$OUT" | grep -q "security-review -> /security-review"; } \
   && ok "bundled security-review resolves without a plugin" \
@@ -157,6 +169,54 @@ run "$d"
 echo "$OUT" | grep -q "security-review.*needs whichever plugin" \
   && bad "security-review must not fall through to the unknown-grader arm" \
   || ok "security-review does not fall through to the unknown-grader arm"
+
+echo "$OUT" | grep -qE "warn:.*security-review" \
+  && bad "a granted security-review with origin/HEAD on base main gives no warning ($OUT)" \
+  || ok "a granted security-review with origin/HEAD on base main gives no warning"
+
+# No allow rule anywhere: the arming turn's grant does not reach later rounds,
+# so a denied security grader would silently leave the panel. That blocks.
+U="$CLAUDE_CONFIG_DIR/settings.json"; PJ="$d/.claude/settings.json"
+srcase() { # <label> <want rc> <project json or -> <user json or ->
+  rm -f "$PJ" "$U"
+  [ "$3" = - ] || printf '%s\n' "$3" > "$PJ"; [ "$4" = - ] || printf '%s\n' "$4" > "$U"
+  run "$d"
+  [ "$RC" = "$2" ] && ok "$1" || bad "$1 (rc=$RC, wanted $2: $OUT)"
+}
+srcase "security-review with no allow rule blocks" 1 - -
+echo "$OUT" | grep -q "no settings allow list grants Skill(security-review)" \
+  && ok "  ...and says which rule to add" || bad "  ...and says which rule to add ($OUT)"
+srcase "a user-level allow rule counts" 0 - '{"permissions":{"allow":["Skill(security-review)"]}}'
+srcase "a bare Skill allow counts" 0 '{"permissions":{"allow":["Skill"]}}' -
+srcase "a Skill(security-review *) allow counts" 0 '{"permissions":{"allow":["Skill(security-review *)"]}}' -
+srcase "a deny entry alone is not a grant" 1 - '{"permissions":{"deny":["Skill(security-review)"]}}'
+srcase "a user deny beats a project allow" 1 '{"permissions":{"allow":["Skill(security-review)"]}}' '{"permissions":{"deny":["Skill(security-review)"]}}'
+srcase "a user ask beats a project allow" 1 '{"permissions":{"allow":["Skill(security-review)"]}}' '{"permissions":{"ask":["Skill"]}}'
+srcase "an allow for another skill does not count" 1 '{"permissions":{"allow":["Skill(code-review)"]}}' -
+srcase "a granted security-review passes again" 0 '{"permissions":{"allow":["Skill(security-review)"]}}' -
+rm -f "$U"
+
+# A base other than origin/HEAD's branch: the skill reviews a different range.
+git -C "$d" branch -q develop
+printf 'graders: [security-review]\nbase: develop\n' > "$d/.cc-dev.yaml"
+run "$d"
+{ [ "$RC" = "0" ] && echo "$OUT" | grep -q "reviews origin/main...HEAD, not base 'develop'"; } \
+  && ok "security-review on a non-origin/HEAD base warns" \
+  || bad "security-review on a non-origin/HEAD base warns (rc=$RC: $OUT)"
+
+# No origin/HEAD: the skill's setup command fails every round, so block.
+d=$(newrepo noorigin)
+echo "make check" > "$d/.cc-verify"
+printf 'graders: [security-review]\nbase: main\n' > "$d/.cc-dev.yaml"
+run "$d"
+{ [ "$RC" = "1" ] && echo "$OUT" | grep -q "has no origin/HEAD"; } \
+  && ok "security-review without origin/HEAD blocks" \
+  || bad "security-review without origin/HEAD blocks (rc=$RC: $OUT)"
+d=$(newrepo noorigin-other)
+echo "make check" > "$d/.cc-verify"
+printf 'graders: [code-review, security]\nbase: main\n' > "$d/.cc-dev.yaml"
+run "$d"
+[ "$RC" = "0" ] && ok "no origin/HEAD is fine without security-review" || bad "no origin/HEAD is fine without security-review (rc=$RC: $OUT)"
 
 # --- codex graders: consent, readiness, scope --------------------------------
 # /codex:adversarial-review is disable-model-invocation, so the grader runs the

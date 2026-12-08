@@ -301,7 +301,42 @@ for g in $(printf '%s' "$graders" | tr ',' ' '); do
     security)    echo "  $g -> security:code-audit    (needs security@wayworks)" ;;
     bugs)        echo "  $g -> qa:bug-review          (needs qa@wayworks)" ;;
     design)      echo "  $g -> design:layout-review   (needs design@wayworks)" ;;
-    security-review) echo "  $g -> /security-review      (bundled with Claude Code; no plugin)" ;;
+    security-review)
+      echo "  $g -> /security-review      (bundled with Claude Code; no plugin)"
+      # The skill diffs origin/HEAD..., not loop-dev's base. Without origin/HEAD
+      # its setup command fails, so the grader could never come back clean.
+      if git -C "$DIR" rev-parse --git-dir >/dev/null 2>&1; then
+        oh=$(git -C "$DIR" symbolic-ref --quiet --short refs/remotes/origin/HEAD 2>/dev/null) || oh=""
+        if [ -z "$oh" ]; then
+          err "grader '$g' runs /security-review, which diffs origin/HEAD...HEAD, and this repo has no origin/HEAD — it would fail every round. Fix with 'git remote set-head origin -a', or remove $g from graders."
+        elif [ "$base" != "${oh#origin/}" ] && [ "$base" != "$oh" ]; then
+          warn "grader '$g' reviews $oh...HEAD, not base '$base' — its findings cover a different range than the other graders"
+        fi
+      fi
+      # Since Claude Code 2.1.323 the skill asks first outside auto/bypass mode.
+      # loop-dev.md's allowed-tools grant lasts only for the turn the command ran
+      # in; a re-review round in a later turn is denied unless settings allow it.
+      # Blocking, not warning: a denied security grader must stop the loop, never
+      # quietly leave the panel. deny and ask win over allow in any file.
+      if ! command -v jq >/dev/null 2>&1; then
+        err "grader '$g': jq is needed to read the settings allow list for Skill(security-review) — install jq"
+      else
+        cfgdir="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
+        sr_rule='. == "Skill" or . == "Skill(security-review)" or . == "Skill(security-review *)"'
+        granted=""; refused=""
+        for sf in "$DIR/.claude/settings.json" "$DIR/.claude/settings.local.json" "$cfgdir/settings.json" \
+                  "/Library/Application Support/ClaudeCode/managed-settings.json" "/etc/claude-code/managed-settings.json"; do
+          [ -f "$sf" ] || continue
+          jq -e "[(.permissions.deny // [])[], (.permissions.ask // [])[] | select($sr_rule)] | length > 0" "$sf" >/dev/null 2>&1 && refused="$sf"
+          jq -e "[(.permissions.allow // [])[] | select($sr_rule)] | length > 0" "$sf" >/dev/null 2>&1 && granted=1
+        done
+        if [ -n "$refused" ]; then
+          err "grader '$g': $refused denies or asks for Skill(security-review), which wins over any allow — the grader would be refused. Remove that rule, or remove $g from graders."
+        elif [ -z "$granted" ]; then
+          err "grader '$g': no settings allow list grants Skill(security-review) — outside auto/bypass mode every review round after the first is denied. Add \"Skill(security-review)\" to permissions.allow in .claude/settings.json (/harness:harness-init does), or remove $g from graders."
+        fi
+      fi
+      ;;
     codex-adversarial|codex-security)
       # /codex:adversarial-review sets disable-model-invocation, so the loop
       # cannot call it; the grader runs the plugin's companion script instead.
