@@ -39,6 +39,9 @@ done
 # not enough: every hooks/scripts entry would pass, and the gate scripts eval
 # config the loop itself can write, so granting one is Bash(*) without a
 # prompt; a pattern for the disarm let it delete another loop's files.
+# loop-dev also pins Skill(security-review): since Claude Code 2.1.323 that
+# bundled skill asks first outside auto/bypass, and its grader subagent has
+# nobody to answer, so dropping the grant silently denies a security grader.
 # The pinned disarm must also equal the one rm command in the body: a grant
 # that drifts from the body prompts (or fails) exactly when the loop must abort.
 # A backticked rm in the prose (an example, a warning) counts as a second rm
@@ -102,7 +105,8 @@ DISARM_DEV='rm -f .cc-loop-dev-active .cc-loop-dev-state .cc-loop-dev-rounds'
 DISARM_DEPLOY='rm -f .cc-deploy-active .cc-deploy-state'
 check_grants "$LOOP" "$PIN_ARM
 Bash($DISARM_DEV)
-Bash(\${CLAUDE_PLUGIN_ROOT}/hooks/scripts/loop-dev-preflight.sh:*)"
+Bash(\${CLAUDE_PLUGIN_ROOT}/hooks/scripts/loop-dev-preflight.sh:*)
+Skill(security-review)"
 check_grants plugins/harness/commands/loop-deploy.md "$PIN_ARM
 Bash($DISARM_DEPLOY)"
 check_grants plugins/harness/commands/loop-build.md "$PIN_ARM"
