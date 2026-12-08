@@ -550,12 +550,12 @@ for _ in 1 2 3; do CC_GATE_CMD="true" run_bg "$d" "$SHELL_ONLY" >/dev/null; done
 check "wait: a background shell is not a pending grader" "" "$(rounds "$d")" "^3$"
 rm -rf "$d"
 
-# Deliberately subagent-only: a Monitor or MCP call is not a grader, and
+# Deliberately subagent-only: no other documented task type is a grader, and
 # counting one would hand the agent another way to pause unreviewed.
-OTHER='[{"id":"m1","type":"monitor","status":"running","command":"npm test"},{"id":"p1","type":"MCP task","status":"running","server":"s","tool":"t"},{"id":"w1","type":"workflow","status":"running","name":"x"}]'
+OTHER='[{"id":"m1","type":"monitor","status":"running","command":"npm test"},{"id":"p1","type":"MCP task","status":"running","server":"s","tool":"t"},{"id":"w1","type":"workflow","status":"running","name":"x"},{"id":"t1","type":"teammate","status":"running","name":"y"},{"id":"c1","type":"cloud session","status":"running","name":"z"}]'
 d=$(mktemp -d); wsetup "$d"
 for _ in 1 2 3; do CC_GATE_CMD="true" run_bg "$d" "$OTHER" >/dev/null; done
-check "wait: monitor, MCP and workflow tasks are not pending graders" "" "$(rounds "$d")" "^3$"
+check "wait: monitor, MCP, workflow, teammate and cloud-session tasks are not pending graders" "" "$(rounds "$d")" "^3$"
 rm -rf "$d"
 
 d=$(mktemp -d); wsetup "$d"; printf 'max_review_rounds: 1\n' > "$d/.cc-dev.yaml"
