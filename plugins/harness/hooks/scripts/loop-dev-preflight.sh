@@ -301,7 +301,28 @@ for g in $(printf '%s' "$graders" | tr ',' ' '); do
     security)    echo "  $g -> security:code-audit    (needs security@wayworks)" ;;
     bugs)        echo "  $g -> qa:bug-review          (needs qa@wayworks)" ;;
     design)      echo "  $g -> design:layout-review   (needs design@wayworks)" ;;
-    security-review) echo "  $g -> /security-review      (bundled with Claude Code; no plugin)" ;;
+    security-review)
+      echo "  $g -> /security-review      (bundled with Claude Code; no plugin)"
+      # The skill diffs origin/HEAD..., not loop-dev's base. Without origin/HEAD
+      # its setup command fails, so the grader could never come back clean.
+      if git -C "$DIR" rev-parse --git-dir >/dev/null 2>&1; then
+        oh=$(git -C "$DIR" symbolic-ref --quiet --short refs/remotes/origin/HEAD 2>/dev/null) || oh=""
+        if [ -z "$oh" ]; then
+          err "grader '$g' runs /security-review, which diffs origin/HEAD...HEAD, and this repo has no origin/HEAD — it would fail every round. Fix with 'git remote set-head origin -a', or remove $g from graders."
+        elif [ "$base" != "${oh#origin/}" ] && [ "$base" != "$oh" ]; then
+          warn "grader '$g' reviews $oh...HEAD, not base '$base' — its findings cover a different range than the other graders"
+        fi
+      fi
+      # Since Claude Code 2.1.323 the skill asks first outside auto/bypass mode.
+      # loop-dev.md's allowed-tools grant lasts only for the turn the command ran
+      # in; a re-review round in a later turn is denied unless settings allow it.
+      cfgdir="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
+      granted=""
+      for sf in "$DIR/.claude/settings.json" "$DIR/.claude/settings.local.json" "$cfgdir/settings.json"; do
+        [ -f "$sf" ] && jq -e '(.permissions.allow // []) | index("Skill(security-review)")' "$sf" >/dev/null 2>&1 && granted=1
+      done
+      [ -n "$granted" ] || warn "grader '$g': no Skill(security-review) in any settings allow list — outside auto/bypass mode, review rounds after the first are denied. Add it to .claude/settings.json permissions.allow (/harness:harness-init does)."
+      ;;
     codex-adversarial|codex-security)
       # /codex:adversarial-review sets disable-model-invocation, so the loop
       # cannot call it; the grader runs the plugin's companion script instead.

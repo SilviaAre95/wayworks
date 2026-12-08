@@ -92,6 +92,10 @@ for cmd in "$DEV" "$DEP"; do
   grant_case "$n: a second allowed-tools line fails" one-allowed-tools \
     "allowed-tools lines" pedit "$cmd" 's/^(allowed-tools:.*)$/$1\nallowed-tools: Bash(*)/'
 done
+grant_case "loop-dev: a missing Skill(security-review) grant fails" pinned \
+  "missing from allowed-tools" pedit "$DEV" 's/, Skill\(security-review\)//'
+grant_case "loop-deploy: an added Skill(security-review) grant fails" pinned "not in its pinned list" \
+  add "$DEP" 'Skill(security-review)'
 grant_case "loop-dev: a disarm that drifts from its grant fails" disarm-verbatim "verbatim" \
   pedit "$DEV" 's/^(\s*rm -f \.cc-loop-dev-active .*)$/$1 .cc-extra/'
 grant_case "loop-deploy: a disarm that drifts from its grant fails" disarm-verbatim "verbatim" \
