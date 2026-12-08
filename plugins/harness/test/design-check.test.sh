@@ -829,6 +829,12 @@ printf -- '---\nslug: fmlink\nstatus: draft\ndiscovery:\n  - "\140[\140a](<input
 expect_block "a tag in a quoted frontmatter link destination blocks" "raw HTML in frontmatter"
 d=$(mk deferblank locked < <(printf -- '%s\n- [~] Q7 · low · x · deferred: \140 \140\n' "$GOOD")); run "$d"
 expect_block "a deferral reason that is only a code span blocks" "BLOCK: Q7"
+for r in '\342\200\215' '\342\200\214' '\357\270\217' '\343\205\244' '\342\240\200' '\342\200\215 · decided-by: you'; do
+  d=$(mk deferinv$RANDOM locked < <(printf -- '%s\n- [~] Q7 · low · x · deferred: '"$r"'\n' "$GOOD")); run "$d"
+  expect_block "a deferral reason of only invisible characters blocks: '$r'" "BLOCK: Q7"
+done
+d=$(mk deferzwj locked < <(printf -- '%s\n- [~] Q7 · low · x · deferred: \360\237\221\251\342\200\215\360\237\222\273 team owns it\n' "$GOOD")); run "$d"
+pass "a deferral reason with an emoji and words passes"
 d=$(body critok '### Decision criteria\n- must work offline\n- see [ADR 3](docs/adr/3.md) and [[offline-sync]]'); run "$d"
 pass "plain bullets and links under a 'Decision…' heading pass"
 d=$(body cjk '## 决定\n\n## 🎉 launch\n\nnotes'); run "$d"

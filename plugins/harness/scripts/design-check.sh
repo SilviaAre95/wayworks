@@ -109,7 +109,10 @@ re_line='^- \[([ x~])\] ([AQWB][0-9]+) · (.+)$'
 re_box='^[[:space:]]*(>[[:space:]]*)*([-*+]|[0-9]+[.)])[[:space:]]+\['
 re_by='(^|· )decided-by: (you|accepted-default)( |$)'
 re_ack='(^|· )ack( ·|$)'
-re_defer='(^|· )deferred: [^[:space:]`]'   # a code span could render the reason blank
+# A deferral reason needs an ASCII letter or digit before the next '·': a code
+# span, or invisible characters alone, could render it blank. (A reason in a
+# non-Latin script alone therefore blocks — add a word or a ticket key.)
+re_defer='(^|· )deferred: [^[:space:]`][^·]*[A-Za-z0-9]'
 # Fences. CommonMark (0.31.2 §4.5) and marked differ at the edges, and a
 # line-based loop cannot track list items — so for fences the gate reads only
 # the lines every reader agrees on, and BLOCKS on the rest rather than guess (a
@@ -148,6 +151,7 @@ re_check='\[( +| *[xX~] *)\]'   # the bytes a task-list checkbox is made of
 # double brackets, never a checkbox — and every non-ASCII or control byte
 # read as a space, so no invisible or blank character inside "[ ]" hides what
 # still reads as one. Like the heading test, it does not rely on odd_spaces.
+# Cost: one non-ASCII character in brackets, "[é]" or "[→]", blocks too.
 checktext() {
   k="$1"
   while [[ "$k" =~ ^(.*)\[\[[^][]*\]\](.*)$ ]]; do k="${BASH_REMATCH[1]}${BASH_REMATCH[2]}"; done
@@ -157,8 +161,8 @@ checktext() {
 # FF, and the non-ASCII spaces JavaScript's \s matches; and invisible format
 # characters — soft hyphen U+00AD, U+034F, U+180E, U+200B, U+200E–U+200F,
 # U+202A–U+202E, U+2060–U+2064 — as UTF-8 bytes. ZWNJ/ZWJ (U+200C/D) pass:
-# emoji sequences and Persian/Indic text need them, and inside a heading or
-# decision line the stricter checks below still block them.
+# emoji sequences and Persian/Indic text need them. They cannot fake the
+# record: the Decisions-heading, checkbox and deferral checks read ASCII only.
 odd_spaces=($'\t' $'\v' $'\f' $'\xc2\x85' $'\xc2\xa0' $'\xe1\x9a\x80' $'\xe2\x80\xa8' $'\xe2\x80\xa9' \
   $'\xe2\x80\xaf' $'\xe2\x81\x9f' $'\xe3\x80\x80' $'\xef\xbb\xbf' $'\xc2\xad' $'\xcd\x8f' $'\xe1\xa0\x8e')
 for i in 0 1 2 3 4 5 6 7 8 9 a b e f; do odd_spaces+=($'\xe2\x80'"$(printf "\\x8$i")"); done   # U+2000–U+200F but ZWNJ/ZWJ
