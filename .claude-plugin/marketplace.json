@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "An open-source way of work for AI-assisted building — plugins, second-brain support, and tracker integration",
-    "version": "6.4.2",
+    "version": "6.4.3",
     "pluginRoot": "./plugins"
   },
   "plugins": [
@@ -117,7 +117,7 @@
       "name": "devops",
       "source": "./plugins/devops",
       "description": "Dockerfiles, CI/CD pipelines, and infrastructure review",
-      "version": "2.0.1",
+      "version": "2.0.2",
       "category": "infrastructure",
       "tags": [
         "devops",

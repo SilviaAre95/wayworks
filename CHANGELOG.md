@@ -12,6 +12,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); the marketplace 
 
 ---
 
+## [marketplace 6.4.3] — 2026-12-08
+
+### Fixed
+- **`devops` `2.0.2`** — since 2026-12-02, GitHub blocks the `pull_request_target` trigger by default on public repos. Without an Actions event policy that allows it, the workflow fails with an error annotation and never runs. `ci-pipeline` step 5 now says so: a workflow that passes the pwn-request checks and still needs the trigger also needs that policy, scoped to its workflow file. `repo-protection` reads the repo's event policies in its audit and reports an unpermitted `pull_request_target` workflow as failing, not just risky. Before this, both skills treated the trigger only as a security risk, so a correctly hardened workflow could fail for a reason neither one mentioned.
+
 ## [marketplace 6.4.2] — 2026-11-30
 
 ### Fixed
