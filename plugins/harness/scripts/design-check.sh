@@ -145,18 +145,23 @@ re_markup='[][`*_~\\<]'
 re_dec_word='^[Dd][Ee][Cc][Ii][Ss][Ii][Oo][Nn][Ss]?$'   # the whole heading, letters only
 re_check='\[( +| *[xX~] *)\]'   # the bytes a task-list checkbox is made of
 # checktext <line>: sets k, the line with [[wikilinks]] removed — "[[x]]" shows
-# double brackets, never a checkbox.
+# double brackets, never a checkbox — and every non-ASCII or control byte
+# read as a space, so no invisible or blank character inside "[ ]" hides what
+# still reads as one. Like the heading test, it does not rely on odd_spaces.
 checktext() {
   k="$1"
   while [[ "$k" =~ ^(.*)\[\[[^][]*\]\](.*)$ ]]; do k="${BASH_REMATCH[1]}${BASH_REMATCH[2]}"; done
+  k="${k//[^[:print:]]/ }"
 }
 # Whitespace a renderer reads as indentation or a heading separator: tab, VT,
 # FF, and the non-ASCII spaces JavaScript's \s matches; and invisible format
-# characters — soft hyphen U+00AD, U+034F, U+180E, U+200B–U+200F,
-# U+202A–U+202E, U+2060–U+2064 — as UTF-8 bytes.
+# characters — soft hyphen U+00AD, U+034F, U+180E, U+200B, U+200E–U+200F,
+# U+202A–U+202E, U+2060–U+2064 — as UTF-8 bytes. ZWNJ/ZWJ (U+200C/D) pass:
+# emoji sequences and Persian/Indic text need them, and inside a heading or
+# decision line the stricter checks below still block them.
 odd_spaces=($'\t' $'\v' $'\f' $'\xc2\x85' $'\xc2\xa0' $'\xe1\x9a\x80' $'\xe2\x80\xa8' $'\xe2\x80\xa9' \
   $'\xe2\x80\xaf' $'\xe2\x81\x9f' $'\xe3\x80\x80' $'\xef\xbb\xbf' $'\xc2\xad' $'\xcd\x8f' $'\xe1\xa0\x8e')
-for i in 0 1 2 3 4 5 6 7 8 9 a b c d e f; do odd_spaces+=($'\xe2\x80'"$(printf "\\x8$i")"); done   # U+2000–U+200F
+for i in 0 1 2 3 4 5 6 7 8 9 a b e f; do odd_spaces+=($'\xe2\x80'"$(printf "\\x8$i")"); done   # U+2000–U+200F but ZWNJ/ZWJ
 for i in a b c d e; do odd_spaces+=($'\xe2\x80'"$(printf "\\xa$i")"); done   # U+202A–U+202E
 for i in 0 1 2 3 4 6 7 8 9; do odd_spaces+=($'\xe2\x81'"$(printf "\\xa$i")"); done   # U+2060–U+2064, U+2066–U+2069
 odd_spaces+=($'\xd8\x9c')   # U+061C: with U+200E/F, U+202A–E and U+2066–9, every bidi control
@@ -254,7 +259,7 @@ while IFS= read -r line || [ -n "$line" ]; do
   elif [[ "$c" =~ $re_atx ]]; then
     block "design.md:$ln: a heading inside a list or indented — design headings sit at column 0; code goes in a fence at column 0"; prev=""
   elif [[ "$line" =~ $re_rule ]]; then
-    [ -n "$prev" ] && block "design.md:$ln: a line of - = * or _ right under text makes that text a heading — add a blank line above it"
+    [ -n "$prev" ] && block "design.md:$ln: a line of - = * or _ right under text reads as a heading or a rule depending on the line above — add a blank line above it"
     prev=""
   elif [[ "$line" =~ ^[[:space:]]*$ ]]; then prev=""
   else prev="$line"

@@ -698,7 +698,7 @@ for b in '## Scope\n\n<br>\n\140\140\140\n\n## Decisions\n\n- [ ] Q1 · ship wit
   d=$(body "br$RANDOM" "$b"); run "$d"
   expect_block "a line opening with <br> blocks: '$b'" "opening with <br>"
 done
-for b in '## \342\200\213Decisions' '## \302\255Decisions' '## \342\200\214Decisions' '## \342\200\216Decisions' \
+for b in '## \342\200\213Decisions' '## \302\255Decisions' '## \342\200\216Decisions' \
          '## \342\201\240Decisions' '## Deci\342\200\213sions'; do
   d=$(body "zw$RANDOM" "$b\n\n- [ ] Q1 · open"); run "$d"
   expect_block "an invisible character blocks: '$b'" "invisible character"
@@ -706,10 +706,25 @@ done
 # Round 5: a list of invisible characters is never complete, so the heading
 # test reads ASCII letters only — any other byte inside "Decisions" is ignored.
 for b in '## \342\201\246Decisions' '## Dec\342\201\251isions' '## \330\234Decisions' '## Deci\357\270\217sions' \
+         '## \342\200\214Decisions' '## Deci\342\200\215sions' \
          '## \343\205\244Decisions' '## \363\240\200\201Decisions' '## \001Decisions'; do
   d=$(body "inv$RANDOM" "$b\n\n- [ ] Q1 · open"); run "$d"
   expect_block "a heading whose letters read 'Decision…' blocks: '$b'" "reads as the Decisions record"
 done
+# XARI-161: ZWJ (emoji sequences) and ZWNJ (Persian, Indic) are prose, not
+# indentation. Inside the record they still block, by the stricter checks.
+d=$(body zwjok '## Discovery\nA dev \360\237\221\251\342\200\215\360\237\222\273 and mi\342\200\214khaham'); run "$d"
+pass "ZWJ emoji and ZWNJ text in prose pass"
+for b in '\342\200\215## Decisions\n- [ ] Q2 · open' '##\342\200\215 Decisions\n- [ ] Q2 · open' \
+         '## Scope\n\342\200\215- [ ] Q2 · open' '## Scope\n- [\342\200\215 ] Q2 · open' \
+         '## Scope\n- [\357\270\217 ] Q2 · open' '## Scope\n- [\343\205\244] Q2 · open' \
+         '## Scope\n- [ \363\240\200\201] Q2 · open' '## Scope\n- [\342\200\215x] Q2 · done'; do
+  d=$(body zwj$RANDOM "$b"); run "$d"
+  [ "$RC" = "1" ] && ok "ZWJ still cannot hide an open item: '$b'" || bad "ZWJ hid an open item: '$b' (rc=$RC: $OUT)"
+done
+d=$(body listrule '## Scope\n- item\n---'); run "$d"
+expect_block "a rule under a list item blocks" "right under text"
+grep -q "makes that text a heading" <<<"$OUT" && bad "the list-plus-rule block still claims a heading" || ok "the list-plus-rule block does not claim a heading"
 # Only a heading that reads as the record blocks: its letters are "Decision",
 # or start with "Decisions". A feature titled "Decision…" still locks.
 d=$(body decwords '## Scope\n### Decision criteria\n## 1. Decision log\n## 42 Decisiones pendientes'); run "$d"
