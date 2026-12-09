@@ -12,6 +12,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); the marketplace 
 
 ---
 
+## [marketplace 6.4.8] — 2026-12-09
+
+### Fixed
+- **`harness` `2.4.7`** — `/harness:shape XARI-131` shaped the string "XARI-131": the argument became the topic, and no stage read the issue. Shape now reads an issue key, a Linear issue URL or a GitHub issue (`#456`, `…/issues/<n>`) first, the way `loop-dev` already does, and its title and body become the topic for discovery and scope. An issue it cannot read stops shape with a message instead of shaping the key. The slug is the key lowercased (`xari-131`), never the title, so re-running on the same key resumes the same design after the issue is renamed. No frontmatter key was added, so `design-check` is unchanged (XARI-156).
+
 ## [marketplace 6.4.7] — 2026-12-08
 
 ### Fixed

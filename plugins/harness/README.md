@@ -18,7 +18,7 @@ Tiered autonomy + a build-test-fix loop, so development becomes "kick off a work
 Claude stop until it's green — fixing and retrying up to 5 times, then summarizing.
 Read-only tools are auto-approved in every tier so exploration never stalls.
 
-### `/harness:shape <topic> [--stage <name>] [--publish]`
+### `/harness:shape <topic|issue key> [--stage <name>] [--publish]`
 
 Moves human supervision *before* code, so `/harness:loop-dev` can build unattended. Walks a topic through nine stages — discover (`shared:discover`, code preset) → scope (in/out review) → attack scope (`harness:attack --target scope`) → feature questions (brainstorming discipline) → plan (`superpowers:writing-plans`) → what-ifs (`harness:attack --target plan`) → byproducts (undirected work, acknowledged) → map (Mermaid flow + component diagrams) → lock — writing `docs/designs/<slug>/design.md` and `plan.md`. Attack and triage stages produce numbered findings and batch-decided lines (`- [x|~| ] <A|Q|W|B><n> · ... · decided-by: ...`); resumable via frontmatter `stage:`, and `--stage <name>` re-opens from any point (re-opening `plan` re-runs what-ifs and byproducts too, since a new plan can create new ones).
 
