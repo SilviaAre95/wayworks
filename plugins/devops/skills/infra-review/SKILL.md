@@ -39,6 +39,7 @@ Review scope: **$ARGUMENTS**
    - Are production secrets stored securely (not in repo)?
    - Are there env vars that differ between environments and is this documented?
    - Are there unused env vars?
+   - Can every production secret be rotated without downtime (new key beside the old, redeploy, verify, revoke)? The deploy platform's variable store is an exposure path too — Railway's October 2026 breach decrypted customer variables; follow `railway.com/guides/rotate-credentials-zero-downtime`.
 
 5. **Production readiness checklist**:
    - [ ] Error monitoring (Sentry, etc.)
