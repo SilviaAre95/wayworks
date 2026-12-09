@@ -12,6 +12,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); the marketplace 
 
 ---
 
+## [marketplace 6.5.0] — 2026-12-09
+
+### Changed
+- **`shared` `2.5.0`** — `wayworks-init` writes the project header (Stack, Vault note, Linear project, Verify, MCPs, Constraints) to `AGENTS.md` instead of `CLAUDE.md`. Claude Code reads `AGENTS.md` natively since v2.1.277, and other agents read it too, so a new repo gets no `CLAUDE.md`. Claude Code skips `AGENTS.md` when a `CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` exists, which was checked live: with a `CLAUDE.local.md` beside it, `AGENTS.md` did not load. So the init checks for all three. An existing `CLAUDE.md` gets an `@AGENTS.md` line at the top, and the rest is never rewritten or migrated. A repo with only `CLAUDE.local.md` gets a one-line `CLAUDE.md` holding `@AGENTS.md`. `wayworks-onboard` and the README now say AGENTS.md. `harness-init` is unchanged: it never wrote project instructions, so the ticket was wrong there (XARI-154).
+- **`harness` `2.4.8`** — `/harness:shape`'s lock step finds the vault note named in the repo's `AGENTS.md` or `CLAUDE.md`, not only `CLAUDE.md` (XARI-154).
+
 ## [marketplace 6.4.8] — 2026-12-09
 
 ### Fixed

@@ -21,7 +21,7 @@ your agent plans, builds, reviews, tests, ships, and documents. You review and m
 
 Every project lives in a linked triangle — **repo ↔ second brain ↔ tracker** — and every feature travels a gated pipeline where the agent cannot declare "done" until something measurable agrees. 14 plugins, 52 skills (5 of them stack profiles), 7 commands, and 2 sub-agents.
 
-- `/shared:wayworks-init` — bootstrap a repo: plugin fleet, CLAUDE.md header, verify gate
+- `/shared:wayworks-init` — bootstrap a repo: plugin fleet, AGENTS.md header, verify gate
 - `/shared:wayworks-onboard` — link a project's triangle: repo ↔ second brain ↔ tracker
 
 **Core** (enable everywhere): `shared`, `harness`, `security`, `qa`, `test-builder`, `feature-bank`. **Extended** (enable per stack): everything else — `/shared:wayworks-init` picks the right set for a repo.
@@ -109,7 +109,7 @@ claude --plugin-dir ./plugins/shared --plugin-dir ./plugins/architect --plugin-d
 
 **Per project**
 - `/shared:wayworks-onboard <name-or-idea>` — takes inventory (repo? vault note? tracker project?), creates only what's missing, and wires the links between all three. Works from a bare idea (vault note + tracker only) up to a fully existing project (links only).
-- `/shared:wayworks-init` — inside a repo: detects the stack, enables the right plugin fleet in committed `.claude/settings.json` (so your whole team gets it on clone), scaffolds the CLAUDE.md config header, and hands off to `/harness:harness-init` for the verify gate.
+- `/shared:wayworks-init` — inside a repo: detects the stack, enables the right plugin fleet in committed `.claude/settings.json` (so your whole team gets it on clone), scaffolds the AGENTS.md config header, and hands off to `/harness:harness-init` for the verify gate.
 
 > **Adapts to your setup**: no vault → knowledge lives in `docs/`; no Linear → pick Obsidian checkboxes, GitHub Issues, or `docs/BACKLOG.md`. Obsidian + Linear is the recommended pairing, not a requirement.
 
@@ -140,7 +140,7 @@ Between loops: `feature-bank` guards scope on every code edit; review/test/secur
 | `/shared:linear-project` | Scaffold a Linear project — pointer-style description, one milestone, 3–5 starter issues via `linear-issue` |
 | `/shared:linear-update` | Post one comment per event to a Linear issue (started, PR opened, merged, stood down, blocked, deployed, corrected) under 80 words, attach the PR, and set the state the event implies |
 | `/shared:pr-description` | Write a PR body — one-liner, what changed, why, type, files, tests; under 250 words, no review chronology |
-| `/shared:wayworks-init` | Bootstrap a repo as a wayworks workspace — plugin fleet in `.claude/settings.json`, CLAUDE.md header, harness handoff |
+| `/shared:wayworks-init` | Bootstrap a repo as a wayworks workspace — plugin fleet in `.claude/settings.json`, AGENTS.md header, harness handoff |
 | `/shared:wayworks-onboard` | Onboard a project from any starting point — create + link Linear project ↔ vault note ↔ repo, adapting to what exists |
 | `/shared:discover` | Research a topic through parallel lenses (code/article/talk presets); brief ends with "What this changes", saved to the vault or docs/discovery/ |
 
