@@ -135,6 +135,12 @@ If that precedence changes, the init's branches in step 3 are what to re-check.
 - Concurrent subagent dispatch, optionally with per-subagent model selection. `model-policy.md` treats that selection as best-effort ("when your dispatch tool supports it"), so losing it degrades cost, not correctness.
 - **Fork subagents** (`subagent_type: "fork"`): the child inherits the *full parent conversation and prompt cache* instead of a fresh isolated context, and always runs on the parent's model — a `model` override is ignored. **v2.1.232 made this available by default**, lifting the `CLAUDE_CODE_FORK_SUBAGENT=1` gate from v2.1.117; it did **not** make every subagent a fork. Any other `subagent_type`, or omitting it, still starts a fresh agent — so the loops' grader dispatches are fresh contexts, not forks. (An earlier version of this line said forking itself was the default. It is not; corrected 2026-09-08 after review.) Same release backgrounded non-teammate agent spawns by default in interactive sessions. See the fan-out note in `model-policy.md` before adopting fork dispatch for graders — the measurement there argues against it.
 
+## Announced, not shipped — re-check on each version bump
+
+Changes Claude Code has announced that would affect wayworks once they ship. Each says what to do when it lands.
+
+- **Managed marketplaces auto-update by default** (XARI-360). The v2.1.331 changelog says that "on or after November 30, 2026", marketplaces in a *managed* `extraKnownMarketplaces` entry will auto-update by default, opt out with `"autoUpdate": false`. Checked 2026-12-09: no release up to v2.1.340 ships it, and the plugin docs still say auto-update is off for third-party marketplaces unless a user turns it on. It does not touch the project `.claude/settings.json` that `wayworks-init` writes. When it ships, an organization that adds wayworks through managed settings tracks `main` live. Pinning works with `#<ref>` on the marketplace source, but wayworks has no release tags to pin to, so the fix then is to start tagging releases, not a README line.
+
 ## Upstream claims are unverified until checked
 
 Issues generated from release notes and changelogs are **leads, not specifications.** Measured across the 2026-08-05 batch, three of five were materially wrong:
