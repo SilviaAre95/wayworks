@@ -12,6 +12,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); the marketplace 
 
 ---
 
+## [marketplace 6.5.1] — 2026-12-09
+
+### Changed
+- **`devops` `2.0.3`** — `infra-review`'s environment-variable step now asks whether every production secret can be rotated without downtime, with a runbook (new key alongside the old, redeploy, verify, revoke), and treats the deploy platform's own variable store as an exposure path. In October 2026 an attacker decrypted customer variables at Railway, a wayworks deploy target, for up to ~1.85% of workspaces; Railway's zero-downtime rotation guide is the pattern it points to (XARI-358).
+
 ## [marketplace 6.5.0] — 2026-12-09
 
 ### Changed
