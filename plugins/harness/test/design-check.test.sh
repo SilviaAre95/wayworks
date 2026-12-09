@@ -835,6 +835,18 @@ for r in '\342\200\215' '\342\200\214' '\357\270\217' '\343\205\244' '\342\240\2
 done
 d=$(mk deferzwj locked < <(printf -- '%s\n- [~] Q7 · low · x · deferred: \360\237\221\251\342\200\215\360\237\222\273 team owns it\n' "$GOOD")); run "$d"
 pass "a deferral reason with an emoji and words passes"
+# The fail-closed costs name themselves, so the author knows the fix.
+d=$(mk defercjk locked < <(printf -- '%s\n- [~] Q7 · low · x · deferred: \347\250\215\345\220\216\n' "$GOOD")); run "$d"
+expect_block "a non-Latin-only deferral reason says it needs an ASCII letter" "Q7: the deferral reason needs an ASCII letter"
+d=$(mk deferempty locked <<<"$GOOD
+- [~] Q7 · low · x · deferred:"); run "$d"
+expect_block "an empty deferral reason still says the reason is missing" "Q7: deferred without"
+for b in '- see [\303\251] here' '- next [\342\206\222]'; do
+  d=$(body "nab$RANDOM" "## Scope\n$b"); run "$d"
+  expect_block "brackets of only non-ASCII say how to fix it: '$b'" "add an ASCII letter or drop the brackets"
+done
+d=$(body plainbox '## Scope\n- [ ] todo'); run "$d"
+[ "$RC" = "1" ] && ! grep -q "drop the brackets" <<<"$OUT" && ok "a real checkbox outside the record gets no non-ASCII hint" || bad "plain checkbox message ($OUT)"
 d=$(body critok '### Decision criteria\n- must work offline\n- see [ADR 3](docs/adr/3.md) and [[offline-sync]]'); run "$d"
 pass "plain bullets and links under a 'Decision…' heading pass"
 d=$(body cjk '## 决定\n\n## 🎉 launch\n\nnotes'); run "$d"

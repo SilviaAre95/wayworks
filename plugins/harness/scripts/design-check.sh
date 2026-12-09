@@ -113,6 +113,7 @@ re_ack='(^|· )ack( ·|$)'
 # span, or invisible characters alone, could render it blank. (A reason in a
 # non-Latin script alone therefore blocks — add a word or a ticket key.)
 re_defer='(^|· )deferred: [^[:space:]`][^·]*[A-Za-z0-9]'
+re_defer_start='(^|· )deferred: [^[:space:]`]'   # a reason is there, for the message
 # Fences. CommonMark (0.31.2 §4.5) and marked differ at the edges, and a
 # line-based loop cannot track list items — so for fences the gate reads only
 # the lines every reader agrees on, and BLOCKS on the rest rather than guess (a
@@ -151,11 +152,17 @@ re_check='\[( +| *[xX~] *)\]'   # the bytes a task-list checkbox is made of
 # double brackets, never a checkbox — and every non-ASCII or control byte
 # read as a space, so no invisible or blank character inside "[ ]" hides what
 # still reads as one. Like the heading test, it does not rely on odd_spaces.
-# Cost: one non-ASCII character in brackets, "[é]" or "[→]", blocks too.
+# Cost: one non-ASCII character in brackets, "[é]" or "[→]", blocks too; hint
+# then says so, for the block message.
 checktext() {
   k="$1"
   while [[ "$k" =~ ^(.*)\[\[[^][]*\]\](.*)$ ]]; do k="${BASH_REMATCH[1]}${BASH_REMATCH[2]}"; done
+  local raw="$k"
   k="${k//[^[:print:]]/ }"
+  hint=""
+  if [[ "$k" =~ $re_check ]] && ! [[ "$raw" =~ $re_check ]]; then
+    hint=" (brackets holding only non-ASCII characters count too: the gate cannot tell them from an invisible one — add an ASCII letter or drop the brackets)"
+  fi
 }
 # Whitespace a renderer reads as indentation or a heading separator: tab, VT,
 # FF, and the non-ASCII spaces JavaScript's \s matches; and invisible format
@@ -212,7 +219,7 @@ while IFS= read -r line || [ -n "$line" ]; do
       { [[ "$line" =~ $re_fm_key ]] || [[ "$line" =~ $re_fm_item ]] || [ -z "$line" ]; } \
         || block "design.md:$ln: frontmatter holds only slug, status, stage, discovery and discovery-status, and list items holding one path (quote a path with spaces) — a plain renderer shows it as body text: $(shown "$line")"
       rawhtml "$line" 0 && block "design.md:$ln: raw HTML in frontmatter"
-      checktext "$line"; [[ "$k" =~ $re_check ]] && block "design.md:$ln: a checkbox in frontmatter — open items live only in the record"
+      checktext "$line"; [[ "$k" =~ $re_check ]] && block "design.md:$ln: a checkbox in frontmatter — open items live only in the record$hint"
       oddspace "$line" && block "design.md:$ln: a tab, non-ASCII space or invisible character in frontmatter — use plain spaces"
     fi
     continue
@@ -254,7 +261,7 @@ while IFS= read -r line || [ -n "$line" ]; do
   [ "${c:0:1}" = '>' ] && block "design.md:$ln: a blockquote — outside the design dialect; quote as plain text or in a fence"
   if [ "$insec" -eq 0 ]; then
     checktext "$line"
-    [[ "$k" =~ $re_check ]] && block "design.md:$ln: a checkbox outside '## Decisions' — open items live only in the record, and any [ ], [x] or [~] counts, even in link text or code; reword it, write a plain bullet, or move it to the record"
+    [[ "$k" =~ $re_check ]] && block "design.md:$ln: a checkbox outside '## Decisions' — open items live only in the record, and any [ ], [x] or [~] counts, even in link text or code; reword it, write a plain bullet, or move it to the record$hint"
   fi
   if [[ "$line" =~ $re_atx ]]; then
     htext="${BASH_REMATCH[2]-}"; canon=0
@@ -284,7 +291,7 @@ while IFS= read -r line || [ -n "$line" ]; do
   checktext "${line:5}"
   { rawhtml "$line" 0 || [[ "$line" =~ $re_entity ]] || [[ "$line" == *']('* ]] || [[ "$line" == *'~'*'~'* ]] \
     || [[ "$k" =~ $re_check ]]; } && \
-    block "design.md:$ln: a decision line holds raw HTML, an &entity;, a link, strikethrough or a second checkbox — the renderers would show text other than what the gate reads"
+    block "design.md:$ln: a decision line holds raw HTML, an &entity;, a link, strikethrough or a second checkbox — the renderers would show text other than what the gate reads$hint"
   case "$line" in
     '- ['*) ;;
     *) [[ "$line" =~ $re_box ]] && n=$((n + 1))
@@ -298,7 +305,12 @@ while IFS= read -r line || [ -n "$line" ]; do
   mark="${BASH_REMATCH[1]}"; id="${BASH_REMATCH[2]}"; rest="${BASH_REMATCH[3]}"
   case "$mark" in
     ' ') block "$id: still open — triage it" ;;
-    '~') [[ "$rest" =~ $re_defer ]] || block "$id: deferred without 'deferred: <reason>'" ;;
+    '~')
+      if [[ "$rest" =~ $re_defer ]]; then :
+      elif [[ "$rest" =~ $re_defer_start ]]; then
+        block "$id: the deferral reason needs an ASCII letter or digit — the gate cannot tell other characters from invisible ones; add a word or a ticket key"
+      else block "$id: deferred without 'deferred: <reason>'"
+      fi ;;
     x)
       [[ "$rest" =~ $re_by ]] || block "$id: decided but no 'decided-by: you|accepted-default'"
       case "$id" in
