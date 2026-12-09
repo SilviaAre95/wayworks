@@ -26,7 +26,7 @@ Turn the current repo into a wayworks-configured workspace. Make each change vis
    ```
    Then add stack-specific plugins: `frontend-dev` + `design` for web frontends, `backend-dev` for API/DB code, `data-engineer` for pipelines, `devops` when there is CI/infra config. Ask before enabling anything you are unsure about. (For live browser verification, use Claude's built-in browser tooling or the official `chrome-devtools-mcp` plugin.)
 
-3. **AGENTS.md header** — project instructions live in `AGENTS.md`, which Claude Code (v2.1.277+) and other agents read natively. If the repo has no `AGENTS.md`, create one from this template; if it exists, offer to prepend the missing sections:
+3. **AGENTS.md header** — project instructions live in `AGENTS.md`, which Claude Code (v2.1.277+) and other agents read natively. If the header already lives in a `CLAUDE.md` (a repo set up by an older init has `## Wayworks config` there), fill its missing sections in place and create no second copy in `AGENTS.md`. Otherwise, if the repo has no `AGENTS.md`, create one from this template; if it exists, offer to add the missing sections below its existing title, never above it:
    ```markdown
    # <repo-name>
 
@@ -44,10 +44,13 @@ Turn the current repo into a wayworks-configured workspace. Make each change vis
    ```
    Fill what you detected; use `<ask user>` placeholders for the rest and ask for them in one batch. NEVER put absolute personal paths (vault location, home dirs) in this file — it is committed and shared; personal paths belong in the user's global `~/.claude/CLAUDE.md`.
 
-   **Keep AGENTS.md loading.** Claude Code skips `AGENTS.md` whenever a `CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` sits in the repo root (or above it). Check for all three:
-   - None → write no `CLAUDE.md`. AGENTS.md alone is enough.
-   - A `CLAUDE.md` or `.claude/CLAUDE.md` → add the line `@AGENTS.md` at its top unless it already imports it. Never rewrite or migrate the rest of it; the user decides what moves.
-   - Only a `CLAUDE.local.md` → write a one-line `CLAUDE.md` containing `@AGENTS.md`. Do not edit `CLAUDE.local.md` — it is personal and uncommitted.
+   **Keep AGENTS.md loading.** Claude Code (v2.1.277+) skips `AGENTS.md` whenever a `CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` sits in the repo root or any directory above it (`~/.claude/CLAUDE.md` does not count). Check the root and its parents for all three:
+   - `CLAUDE.md` and `AGENTS.md` are the same file (a symlink) → edit it once and add no import.
+   - None anywhere → write no `CLAUDE.md`. AGENTS.md alone is enough.
+   - A `CLAUDE.md` in the root → add `@AGENTS.md` at its top unless it already imports it. In `.claude/CLAUDE.md` the line is `@../AGENTS.md`: imports resolve from the importing file. Never rewrite or migrate the rest; the user decides what moves.
+   - Only a `CLAUDE.local.md` in the root → offer to add `@AGENTS.md` to it. It is personal and uncommitted, so the fix stays personal too; commit nothing for it.
+   - One only in a parent directory → write a one-line `CLAUDE.md` holding `@AGENTS.md`, and say which parent file caused it.
+   Then say in the summary that `AGENTS.md` needs Claude Code v2.1.277 or later to load on its own.
 
 4. **Harness handoff** — if `.cc-verify` does not exist, tell the user to run `/harness-init` to set up the verify gate and loop config, or offer to run it now.
 
