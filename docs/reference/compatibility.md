@@ -103,6 +103,14 @@ All 14 wayworks plugins shipped this for months. The manifests were valid JSON, 
 
 Anthropic's own plugins declare none of these keys. When in doubt, match their manifest shape.
 
+**No `engines` field, on purpose** (XARI-256). v2.1.323 added `"engines": {"claude-code": "<semver range>"}` to `plugin.json`: a plugin outside the range is not installed, updated or loaded. Checked 2026-12-09 against the plugins reference, it does not fit wayworks:
+- A floor below 2.1.323 is a no-op. Every version that reads the field already meets it, and older ones don't read it.
+- The docs say v2.0.15–v2.1.75 "reject the manifest with an `Unrecognized key` error" when the field is present, so adding it breaks the oldest installs.
+- The risk this file tracks is a *newer* Claude Code changing a gate contract. Only a ceiling would catch that, and a ceiling hides every wayworks plugin the day a user upgrades.
+- The "Tested against" rows above are not floors; they record what was checked.
+
+Revisit only if a gate comes to need a feature from 2.1.323 or later, where a floor would actually refuse something.
+
 ### Enabling a plugin is not installing it
 
 `.claude/settings.json` declares *intent*; `~/.claude/plugins/installed_plugins.json` records the actual per-project registration. Listing a plugin under `enabledPlugins` that was never installed for that project is a **silent no-op** — no warning, no error, the skills simply are not there.
