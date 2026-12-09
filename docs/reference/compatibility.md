@@ -119,6 +119,15 @@ Commands and skills are registered at session start. `claude plugin marketplace 
 
 `harness:loop-dev`, not `loop-dev`. Same for skills (`security:code-audit`) and `shared:wayworks-init`.
 
+### AGENTS.md is read natively, unless a CLAUDE.md is present
+
+`shared:wayworks-init` writes the project header to `AGENTS.md` and relies on Claude Code reading it without an import. Checked live on 2026-12-09 against the [memory docs](https://code.claude.com/docs/en/memory#agents-md):
+- Read natively from **v2.1.277**, on by default (Project instructions `claude-md-or-agents-md`). Older versions never read it.
+- **Skipped** when a `CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` exists in the working directory or above it; `~/.claude/CLAUDE.md` does not count. A `CLAUDE.local.md` beside `AGENTS.md` stopped it loading.
+- An `@AGENTS.md` import never reads it twice, and works from `CLAUDE.local.md` too. Imports resolve from the importing file: in `.claude/CLAUDE.md`, `@AGENTS.md` loaded nothing and `@../AGENTS.md` loaded the root file.
+
+If that precedence changes, the init's branches in step 3 are what to re-check.
+
 ### Other
 
 - `marketplace.json` schema — validated structurally by `scripts/check.sh`, but against our expectations, not a published schema.
