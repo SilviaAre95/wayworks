@@ -8,8 +8,8 @@ Claude Code plugins with second-brain (Obsidian) support and tracker (Linear) in
 your agent plans, builds, reviews, tests, ships, and documents. You review and merge.
 
 [![marketplace](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FSilviaAre95%2Fwayworks%2Fmain%2F.claude-plugin%2Fmarketplace.json&query=%24.metadata.version&label=marketplace&color=6d28d9)](CHANGELOG.md)
-[![plugins](https://img.shields.io/badge/plugins-15-2563eb)](#-plugin-catalog)
-[![skills](https://img.shields.io/badge/skills-54-0891b2)](#-plugin-catalog)
+[![plugins](https://img.shields.io/badge/plugins-16-2563eb)](#-plugin-catalog)
+[![skills](https://img.shields.io/badge/skills-58-0891b2)](#-plugin-catalog)
 [![license](https://img.shields.io/github/license/SilviaAre95/wayworks?color=16a34a)](LICENSE)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-f59e0b)](CONTRIBUTING.md)
 
@@ -23,13 +23,14 @@ your agent plans, builds, reviews, tests, ships, and documents. You review and m
 
 - **For builders** — everything below: a gated pipeline that plans, builds, reviews, tests and ships code.
 - **For everyone** — the `everyday` plugin: research a topic and keep projects on one page, with no code, repo or tracker. [Start here](docs/start-here.md).
+- **For solopreneurs** — the free `solo` plugin: inbox, client onboarding, content repurposing and a weekly review, in Claude or ChatGPT. [Set it up](docs/solo.md).
 
-Every project lives in a linked triangle — **repo ↔ second brain ↔ tracker** — and every feature travels a gated pipeline where the agent cannot declare "done" until something measurable agrees. 15 plugins, 54 skills (5 of them stack profiles), 7 commands, and 2 sub-agents.
+Every project lives in a linked triangle — **repo ↔ second brain ↔ tracker** — and every feature travels a gated pipeline where the agent cannot declare "done" until something measurable agrees. 16 plugins, 58 skills (5 of them stack profiles), 7 commands, and 2 sub-agents.
 
 - `/shared:wayworks-init` — bootstrap a repo: plugin fleet, AGENTS.md header, verify gate
 - `/shared:wayworks-onboard` — link a project's triangle: repo ↔ second brain ↔ tracker
 
-**Core** (enable everywhere): `shared`, `harness`, `security`, `qa`, `test-builder`, `feature-bank`. **Extended** (enable per stack): everything else except `everyday` — `/shared:wayworks-init` picks the right set for a repo. **For everyone**: `everyday`, installed on its own.
+**Core** (enable everywhere): `shared`, `harness`, `security`, `qa`, `test-builder`, `feature-bank`. **Extended** (enable per stack): everything else except `everyday` and `solo` — `/shared:wayworks-init` picks the right set for a repo. **For everyone**: `everyday` and `solo`, each installed on its own.
 
 > `security` and `qa` are core because `/harness:loop-dev`'s default graders need them: `security` → `security:code-audit`, `bugs` → `qa:bug-review`. Omit either and `/harness:loop-dev` stops before it builds, naming the grader that did not resolve and the plugin to install — it never runs a short panel.
 >
@@ -86,6 +87,7 @@ claude plugin install pm@wayworks
 claude plugin install harness@wayworks
 claude plugin install feature-bank@wayworks
 claude plugin install everyday@wayworks
+claude plugin install solo@wayworks
 ```
 
 </details>
@@ -143,6 +145,20 @@ Self-contained: it needs no other wayworks plugin, repo or tracker, and works in
 |-------|-------------|
 | `/everyday:research` | Research a topic for deciding, writing or presenting; parallel angles, every finding sourced; brief ends with "What this changes" |
 | `/everyday:project` | One page per project (goal, done when, to-dos, log) in a plain folder or your vault; `add`, `done` and `review` keep it current |
+
+</details>
+
+<details>
+<summary><b>solo</b> — free workflows for solopreneurs, in Claude or ChatGPT</summary>
+
+Self-contained, and written so each skill's instructions also work pasted into a ChatGPT Project or custom GPT. Setup for both: [docs/solo.md](docs/solo.md).
+
+| Skill | Description |
+|-------|-------------|
+| `/solo:inbox` | Sort emails into today / decide / waiting / later / can go and draft replies in your voice; never sends anything |
+| `/solo:onboard-client` | Welcome email, intake questions, kickoff agenda and first-week checklist for a new client |
+| `/solo:repurpose` | One post, talk or transcript into LinkedIn posts, a newsletter section and short-video scripts, nothing invented |
+| `/solo:weekly-review` | Five questions, one at a time, then a one-page review with next week's top 3 |
 
 </details>
 

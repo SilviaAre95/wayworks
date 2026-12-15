@@ -1,0 +1,18 @@
+{
+  "name": "solo",
+  "version": "1.0.0",
+  "description": "Free AI workflows for solopreneurs: inbox replies, client onboarding, content repurposing and a weekly review. Same text works in ChatGPT",
+  "author": {
+    "name": "Silvia Arellano"
+  },
+  "repository": "https://github.com/SilviaAre95/wayworks",
+  "license": "MIT",
+  "keywords": [
+    "solopreneur",
+    "productivity",
+    "email",
+    "onboarding",
+    "content",
+    "planning"
+  ]
+}
