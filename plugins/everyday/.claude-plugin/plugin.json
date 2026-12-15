@@ -1,0 +1,16 @@
+{
+  "name": "everyday",
+  "version": "1.0.0",
+  "description": "Plain-language research and project pages for anyone, no code, repo or tracker needed",
+  "author": {
+    "name": "Silvia Arellano"
+  },
+  "repository": "https://github.com/SilviaAre95/wayworks",
+  "license": "MIT",
+  "keywords": [
+    "productivity",
+    "research",
+    "projects",
+    "non-technical"
+  ]
+}
