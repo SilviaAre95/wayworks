@@ -13,7 +13,7 @@ your agent plans, builds, reviews, tests, ships, and documents. You review and m
 [![license](https://img.shields.io/github/license/SilviaAre95/wayworks?color=16a34a)](LICENSE)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-f59e0b)](CONTRIBUTING.md)
 
-[Install](#-install) · [The pipeline](#-the-pipeline) · [Daily loops](#-daily-loops) · [Plugin catalog](#-plugin-catalog) · [Setup](#-per-project-setup) · [Author](#-author)
+[Install](#-install) · [New to coding? Start here](docs/start-here.md) · [The pipeline](#-the-pipeline) · [Daily loops](#-daily-loops) · [Plugin catalog](#-plugin-catalog) · [Setup](#-per-project-setup) · [Author](#-author)
 
 </div>
 
