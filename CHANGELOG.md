@@ -12,6 +12,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); the marketplace 
 
 ---
 
+## [marketplace 6.6.0] — 2026-12-15
+
+### Added
+- **`everyday` `1.0.0`** — a new plugin for people who don't code, and for general productivity. Every other plugin assumes a code repository; this one needs no repo, tracker or terminal knowledge, and is written to work in the Claude desktop app as well as Claude Code. Two skills:
+  - `/everyday:research <topic>` asks whether the reader is deciding, writing or presenting, researches the matching angles (in parallel where subagents are available), and writes a plain-language brief ending in "What this changes". Every finding names its source; without web search the brief says so. Briefs under 30 days old are reused. It is self-contained rather than built on `shared:discover`, so installing it does not pull in developer skills; `discover` stays unchanged for `/harness:shape`.
+  - `/everyday:project <name or idea>` gives a project one page (goal, done when, context, to-dos, log) in a plain folder or the declared vault, then `add`, `done` and `review` keep it current. It asks before creating a page and never overwrites one.
+- README splits into two entrances, "For builders" and "For everyone", and `docs/start-here.md` is rewritten around `everyday`.
+
 ## [marketplace 6.5.1] — 2026-12-09
 
 ### Changed

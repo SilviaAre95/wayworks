@@ -8,23 +8,28 @@ Claude Code plugins with second-brain (Obsidian) support and tracker (Linear) in
 your agent plans, builds, reviews, tests, ships, and documents. You review and merge.
 
 [![marketplace](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FSilviaAre95%2Fwayworks%2Fmain%2F.claude-plugin%2Fmarketplace.json&query=%24.metadata.version&label=marketplace&color=6d28d9)](CHANGELOG.md)
-[![plugins](https://img.shields.io/badge/plugins-14-2563eb)](#-plugin-catalog)
-[![skills](https://img.shields.io/badge/skills-52-0891b2)](#-plugin-catalog)
+[![plugins](https://img.shields.io/badge/plugins-15-2563eb)](#-plugin-catalog)
+[![skills](https://img.shields.io/badge/skills-54-0891b2)](#-plugin-catalog)
 [![license](https://img.shields.io/github/license/SilviaAre95/wayworks?color=16a34a)](LICENSE)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-f59e0b)](CONTRIBUTING.md)
 
-[Install](#-install) · [New to coding? Start here](docs/start-here.md) · [The pipeline](#-the-pipeline) · [Daily loops](#-daily-loops) · [Plugin catalog](#-plugin-catalog) · [Setup](#-per-project-setup) · [Author](#-author)
+[Install](#-install) · [Not a developer? Start here](docs/start-here.md) · [The pipeline](#-the-pipeline) · [Daily loops](#-daily-loops) · [Plugin catalog](#-plugin-catalog) · [Setup](#-per-project-setup) · [Author](#-author)
 
 </div>
 
 ---
 
-Every project lives in a linked triangle — **repo ↔ second brain ↔ tracker** — and every feature travels a gated pipeline where the agent cannot declare "done" until something measurable agrees. 14 plugins, 52 skills (5 of them stack profiles), 7 commands, and 2 sub-agents.
+**Two ways in.**
+
+- **For builders** — everything below: a gated pipeline that plans, builds, reviews, tests and ships code.
+- **For everyone** — the `everyday` plugin: research a topic and keep projects on one page, with no code, repo or tracker. [Start here](docs/start-here.md).
+
+Every project lives in a linked triangle — **repo ↔ second brain ↔ tracker** — and every feature travels a gated pipeline where the agent cannot declare "done" until something measurable agrees. 15 plugins, 54 skills (5 of them stack profiles), 7 commands, and 2 sub-agents.
 
 - `/shared:wayworks-init` — bootstrap a repo: plugin fleet, AGENTS.md header, verify gate
 - `/shared:wayworks-onboard` — link a project's triangle: repo ↔ second brain ↔ tracker
 
-**Core** (enable everywhere): `shared`, `harness`, `security`, `qa`, `test-builder`, `feature-bank`. **Extended** (enable per stack): everything else — `/shared:wayworks-init` picks the right set for a repo.
+**Core** (enable everywhere): `shared`, `harness`, `security`, `qa`, `test-builder`, `feature-bank`. **Extended** (enable per stack): everything else except `everyday` — `/shared:wayworks-init` picks the right set for a repo. **For everyone**: `everyday`, installed on its own.
 
 > `security` and `qa` are core because `/harness:loop-dev`'s default graders need them: `security` → `security:code-audit`, `bugs` → `qa:bug-review`. Omit either and `/harness:loop-dev` stops before it builds, naming the grader that did not resolve and the plugin to install — it never runs a short panel.
 >
@@ -80,6 +85,7 @@ claude plugin install tech-writer@wayworks
 claude plugin install pm@wayworks
 claude plugin install harness@wayworks
 claude plugin install feature-bank@wayworks
+claude plugin install everyday@wayworks
 ```
 
 </details>
@@ -125,6 +131,20 @@ claude --plugin-dir ./plugins/shared --plugin-dir ./plugins/architect --plugin-d
 Between loops: `feature-bank` guards scope on every code edit; review/test/security skills run on demand; browser verification via Claude's built-in browser tooling or `chrome-devtools-mcp`.
 
 ## 🧩 Plugin catalog
+
+### For everyone — no code needed
+
+<details>
+<summary><b>everyday</b> — plain-language research and project pages</summary>
+
+Self-contained: it needs no other wayworks plugin, repo or tracker, and works in the Claude desktop app as well as Claude Code.
+
+| Skill | Description |
+|-------|-------------|
+| `/everyday:research` | Research a topic for deciding, writing or presenting; parallel angles, every finding sourced; brief ends with "What this changes" |
+| `/everyday:project` | One page per project (goal, done when, to-dos, log) in a plain folder or your vault; `add`, `done` and `review` keep it current |
+
+</details>
 
 ### Core tier — enable everywhere
 

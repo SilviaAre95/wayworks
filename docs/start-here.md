@@ -1,70 +1,66 @@
-# Start here: research any topic with wayworks
+# Start here: wayworks for everyone
 
-**For people who don't code.** Most of wayworks is for building software, but one piece is useful to anyone: **discover**. You give it a topic. It researches the topic from several angles at once and hands you a short brief that ends with the takeaways you can act on.
+**For people who don't code.** Most of wayworks is for building software. The `everyday` plugin is for everyone else: it researches a topic for you, and keeps each of your projects on one tidy page. You don't need code, GitHub, or any other app.
 
-Three steps, about fifteen minutes. No coding required.
+Setup takes about ten minutes, once.
 
-## 0. Have Claude Code ready
+## 1. Install it (once)
 
-wayworks runs inside [Claude Code](https://claude.com/claude-code), Anthropic's assistant that works with files on your computer. You need a paid Claude plan to use it. Install it and sign in once.
+wayworks runs inside Claude, Anthropic's assistant, and needs a paid Claude plan.
 
-You'll type a few commands into the **Terminal** app (Mac) or **PowerShell** (Windows). Copy them exactly as written here.
+**In the Claude desktop app:** add a plugin from the app's plugin settings. The marketplace is `SilviaAre95/wayworks` and the plugin is `everyday`.
 
-## 1. Add wayworks (once)
-
-Paste these two lines into the Terminal, pressing Enter after each one. The first tells Claude Code where wayworks lives. The second installs the one plugin you need.
+**In Claude Code (the terminal version):** open the **Terminal** app (Mac) or **PowerShell** (Windows), paste these two lines, and press Enter after each one:
 
 ```bash
 claude plugin marketplace add SilviaAre95/wayworks
-claude plugin install shared@wayworks
+claude plugin install everyday@wayworks
 ```
 
-## 2. Ask it to research your topic
+Then make a folder for your work, for example on your Desktop. Open Claude in that folder: choose it in the desktop app, or in the Terminal type `cd ~/Desktop/my-work` and then `claude`.
 
-Make a new folder for this topic, for example on your Desktop. In the Terminal, go into that folder and start Claude Code:
+## 2. Research a topic
 
-```bash
-cd ~/Desktop/my-topic
-claude
-```
-
-Claude Code opens. Type `/shared:discover`, then your topic in plain words, then a preset. For example (the topic is just an example, so use your own):
+Type `/everyday:research` and then your question in plain words:
 
 ```text
-/shared:discover "a four-day week for small bakeries" --preset article
+/everyday:research should my book club switch to audiobooks
 ```
 
-The preset tells it which angles to research:
+Claude asks one thing first: are you **deciding**, **writing** or **presenting**? That decides what it looks into:
 
-| Preset | Use it for | It looks at |
-|---|---|---|
-| `article` | Writing or deciding something | What's already been said, the strongest case against, the evidence that would convince a sceptic |
-| `talk` | A presentation or a meeting | What's already been said, who's in the room and what would change their mind |
-| `code` | Building software | Skip this one |
+| You're... | It looks at |
+|---|---|
+| Deciding | The options people actually take, the strongest case against the favourite, the evidence that would settle it |
+| Writing | What's already been said, the best counter-argument, the evidence a sceptic needs |
+| Presenting | What your audience has already heard, and what would change what they do next |
 
-It sends a few helpers to research in parallel, then writes up what they found. It may ask you to allow things as it goes, such as searching the web or saving a file. Say yes to those.
+It researches each angle, then saves a short brief in a `research` folder. **Read the last section first: "What this changes"**: 3 to 7 takeaways you can act on. Everything above it shows where each finding came from. If it couldn't search the web, it tells you.
 
-## 3. Read your brief
+Ask about the same topic again within 30 days and it reuses the brief, checking only for anything new.
 
-When it finishes, a new file named after your topic appears in your folder, for example `a-four-day-week-for-small-bakeries.md`. It opens in any text editor.
+## 3. Give a project a home
 
-**Read the last section first: "What this changes".** It holds 3 to 7 takeaways, each one you can act on. The sections above it show the sources and findings behind them.
+Type `/everyday:project` and a name or a one-sentence idea:
 
-If a research angle came up empty, the brief says so instead of hiding it. If you run the same topic again within 30 days, it reuses the brief and only checks for anything new.
+```text
+/everyday:project plan the spring garden
+```
 
-## Optional: give a bigger project a home
+It asks up to three short questions (what it's for, what done looks like, any deadline), suggests a few first to-dos, and creates the page only after you say yes. The page lives in a `projects` folder and holds the goal, the to-dos and a short log.
 
-For a project that will run for weeks, type `/shared:wayworks-onboard` followed by a name or a one-sentence idea. It sets up a place to keep notes and a to-do list. It's built for tools like Obsidian and Linear, but it works without them: when it asks, choose the simplest option, a plain checklist file. It asks before it creates anything.
+Then keep it current:
 
-## What to skip
+- `/everyday:project add order seeds by March` adds a to-do
+- `/everyday:project done order seeds` ticks one off
+- `/everyday:project review` shows what's open, what's overdue, and what to do next
 
-- The rest of wayworks is for building software: `/harness:shape`, the build and deploy loops, and the testing, security and design plugins. You don't need any of it to research and think.
-- You don't need Obsidian, Linear or GitHub accounts. The discover step works in a plain folder.
-- If you see a message about missing plugins or a "verify gate", you've wandered into the coding side. Type `/exit` and start again from step 2.
+## Tips
 
-## Tips for good results
+- **Ask a question, not a subject.** "Should my book club switch to audiobooks" gets a sharper brief than "audiobooks".
+- **Keep talking afterwards.** Once a brief exists, ask follow-ups in the same chat: "Which takeaway is weakest?" or "Turn this into a one-page summary."
+- **Stuck?** Ask Claude in plain words, for example "What can everyday do?"
 
-- **Name the question, not just the subject.** "Should my book club switch to audiobooks" gets a sharper brief than "audiobooks".
-- **Keep talking afterwards.** Once the brief exists, ask Claude follow-up questions in the same session: "Which of these takeaways is weakest?" or "Draft an outline from this."
-- **One folder per topic** keeps briefs from mixing.
-- **Stuck?** Ask Claude directly, in plain words: "What can the discover command do?"
+## What you can ignore
+
+Everything else in wayworks (`harness`, `shared`, the testing, security and design plugins) is for building software. If you see talk of repositories, tests or a "verify gate", you're on the builders' side, and you don't need any of it.

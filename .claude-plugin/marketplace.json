@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "An open-source way of work for AI-assisted building — plugins, second-brain support, and tracker integration",
-    "version": "6.5.1",
+    "version": "6.6.0",
     "pluginRoot": "./plugins"
   },
   "plugins": [
@@ -191,6 +191,19 @@
         "drift",
         "workflow",
         "governance"
+      ]
+    },
+    {
+      "name": "everyday",
+      "source": "./plugins/everyday",
+      "description": "Plain-language research and project pages for anyone, no code, repo or tracker needed",
+      "version": "1.0.0",
+      "category": "productivity",
+      "tags": [
+        "productivity",
+        "research",
+        "projects",
+        "non-technical"
       ]
     }
   ]
