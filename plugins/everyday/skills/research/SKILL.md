@@ -11,7 +11,7 @@ Research **$ARGUMENTS** for a reader who may never have used a terminal: plain w
 
 ## Steps
 
-1. **Get the topic.** If `$ARGUMENTS` is empty, ask for it in one line. Given only a subject, suggest one sharper question and go with their choice.
+1. **Get the topic.** If empty, ask for it in one line. Given only a subject, suggest one sharper question and go with their choice.
 2. **Ask what it's for**, one question, unless the wording already says: *deciding*, *writing*, or *presenting*. That picks the angles:
    - **Deciding** — the options people actually take; the strongest case against the leading option; the evidence that would settle it.
    - **Writing** — what's already been said; the strongest counter-argument; the evidence a sceptical reader needs.
@@ -19,9 +19,9 @@ Research **$ARGUMENTS** for a reader who may never have used a terminal: plain w
 3. **Find where briefs live.** If the user's global CLAUDE.md declares a notes vault, follow its `_agent/INSTRUCTIONS.md`. Otherwise use a `research/` folder in the current folder.
 4. **Reuse a recent brief.** If one on this topic is under 30 days old, reuse it and research only what changed.
 5. **Research each angle.** One subagent per angle in parallel where available, each returning sources and findings for its angle only; otherwise one angle at a time. Use web search when available.
-6. **Merge.** An angle that fails or finds nothing is named in the brief, never dropped, and marks the brief `partial`.
+6. **Merge.** An angle that fails or finds nothing is named, never dropped, and marks the brief `partial`.
 7. **Write the brief** to `<folder>/<slug>.md`, the slug being the topic in kebab-case (`[a-z0-9-]` only).
-8. **Report** the "What this changes" lines, where the brief is saved, and one next step to offer (an outline, a decision table, talking points).
+8. **Report** the "What this changes" lines, where the brief is saved, and one next step to offer (an outline, talking points).
 
 ## Output Format
 
@@ -50,4 +50,4 @@ Findings: <plain sentences>
 - Never invent a source, quote, statistic, or link. A finding without a source is labelled as general knowledge.
 - Without web search, say so at the top of the brief and in chat, and date the knowledge it relies on.
 - Only the slug reaches a file path; never the raw topic.
-- Never overwrite an older brief; put today's date in the new one's file name.
+- A new brief is `<slug>.md`. Only when a brief over 30 days old already has that name, keep it and name the new one `<slug>-<today>.md`.
