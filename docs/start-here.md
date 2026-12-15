@@ -8,7 +8,14 @@ Setup takes about ten minutes, once.
 
 wayworks runs inside Claude, Anthropic's assistant, and needs a paid Claude plan.
 
-**In the Claude desktop app:** add a plugin from the app's plugin settings. The marketplace is `SilviaAre95/wayworks` and the plugin is `everyday`.
+**In the Claude desktop app (recommended):**
+
+1. In the sidebar, open **Customize**, then **Plugins**. Some versions show **Plugins** directly.
+2. Click **Add**, then **Add marketplace**, and type `SilviaAre95/wayworks`.
+3. Open the wayworks marketplace, find **everyday**, and install it. Make sure it's switched on.
+4. Start a new task and type `/every`: you should see **everyday:research** and **everyday:project**.
+
+Install it from the marketplace, not by uploading a downloaded zip of this repository. The repository holds every wayworks plugin, and an upload takes exactly one.
 
 **In Claude Code (the terminal version):** open the **Terminal** app (Mac) or **PowerShell** (Windows), paste these two lines, and press Enter after each one:
 
@@ -17,7 +24,7 @@ claude plugin marketplace add SilviaAre95/wayworks
 claude plugin install everyday@wayworks
 ```
 
-Then make a folder for your work, for example on your Desktop. Open Claude in that folder: choose it in the desktop app, or in the Terminal type `cd ~/Desktop/my-work` and then `claude`.
+Then make a folder for your work, for example on your Desktop, and work in it: choose it for your task in the desktop app, or in the Terminal type `cd ~/Desktop/my-work` and then `claude`. Briefs and project pages are saved inside it.
 
 ## 2. Research a topic
 
