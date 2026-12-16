@@ -12,6 +12,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); the marketplace 
 
 ---
 
+## [marketplace 6.7.0] — 2026-12-15
+
+### Added
+- **`solo` `1.0.0`**: free AI workflows for solopreneurs, written so the same instructions work in Claude and, pasted into a Project or custom GPT, in ChatGPT. No skill relies on anything Claude-only: no arguments placeholder, no subagents, no repo or tracker. Four skills:
+  - `/solo:inbox` sorts pasted or connected email into needs you today, needs your decision, waiting, read later and can go, and drafts replies in the user's voice. It never sends, deletes or labels anything, and never answers money, legal or complaint emails on the user's behalf.
+  - `/solo:onboard-client` writes a new client's welcome email, intake questions, kickoff agenda and first-week checklist, listing every guessed detail under "Things to confirm".
+  - `/solo:repurpose` turns one source into three LinkedIn posts, a newsletter section and two short-video scripts, using only what the source says.
+  - `/solo:weekly-review` asks five questions one at a time and writes a one-page review with next week's top 3, reading last week's review when it can.
+- `docs/solo.md` explains the "About my business" note every workflow reads, and how to set up each workflow in Claude and in ChatGPT.
+
 ## [marketplace 6.6.0] — 2026-12-15
 
 ### Added
