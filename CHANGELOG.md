@@ -12,6 +12,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); the marketplace 
 
 ---
 
+## [marketplace 6.8.0] — 2026-12-17
+
+### Changed
+- **`solo` `1.1.0`**: the workflows no longer ask for setup before doing the job. `inbox` takes the user's tone from their own replies in the pasted threads, `onboard-client` assumes a simple process and brackets anything business-specific, and `repurpose` takes audience and tone from the source. All three end, only when they had to guess, by asking for at most two things that would sharpen the next run, and offer to remember the answer where the AI can. `weekly-review` is unchanged.
+- `docs/solo.md` drops the "About my business" note as a first step; setup is now install (or paste) and go.
+
 ## [marketplace 6.7.0] — 2026-12-15
 
 ### Added

@@ -6,12 +6,12 @@ user-invocable: true
 
 # Inbox
 
-Help a busy solopreneur get through their email. They paste emails (or you can read a connected inbox), and you sort them and draft replies. Plain words; no jargon.
+Help a busy solopreneur get through their email: sort it and draft replies. Plain words; no jargon.
 
 ## Steps
 
-1. **Get the emails.** Use the emails in their message. If none are there and you can read a connected inbox, read the unread emails from the last 3 days. Otherwise ask them to paste the ones they want help with.
-2. **Learn their voice once.** If an "About my business" note or earlier answers already describe how they write, use that. Otherwise ask for two short emails they sent and liked, or three words for their tone (for example: warm, brief, direct).
+1. **Get the emails.** Use the emails in their message, or the last 3 days of unread mail from a connected inbox. Otherwise ask them to paste some.
+2. **Pick up their voice without asking.** If you already know how they write (memory, project instructions, this chat), use that. Otherwise copy the tone of their own replies in the threads, or write warm, brief and plain. Don't stop to ask.
 3. **Sort every email into one group:**
    - **Needs you today**: a client or lead waiting on an answer, or anything with a deadline this week.
    - **Needs your decision**: money, prices, contracts, refunds, complaints, legal or health matters. Never answer these on their behalf; summarise and suggest options.
@@ -20,6 +20,7 @@ Help a busy solopreneur get through their email. They paste emails (or you can r
    - **Can go**: promotions and anything they never open.
 4. **Draft replies** for "Needs you today" only, in their voice, each under 120 words, ending with one clear next step. Put anything you had to guess in [brackets] for them to check.
 5. **Report** using the format below, then offer to draft the "Needs your decision" replies once they've decided.
+6. **Offer to make it yours.** If you worked without knowing their business, end with one short line asking for at most two things that would sharpen next time (say, what they do and an email they liked). If you can remember things between chats, offer to remember the answer.
 
 ## Output Format
 

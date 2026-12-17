@@ -11,10 +11,11 @@ Get more out of one piece of content. The solopreneur gives you something they a
 ## Steps
 
 1. **Get the source.** Use the text or file in their message. If there is none, ask them to paste it (a blog post, talk notes, a call or video transcript, a voice-note transcript).
-2. **Learn their voice once.** If an "About my business" note or earlier answers describe their audience and tone, use them. Otherwise ask: who is this for, and two words for how they sound.
+2. **Match their voice without asking.** If you already know their audience and tone, use them. Otherwise take both from the source itself: it's their own writing or speech.
 3. **Find the ideas.** Pick the 3 strongest ideas in the source: a lesson, a story, a surprising number, a common mistake. Note where each comes from.
 4. **Write the pieces** in the format below, in their voice. Each piece stands on its own and uses only what the source says.
 5. **Report** the pieces, then ask which channel they actually use most, so next time you lead with it.
+6. **Offer to make it yours.** If you worked without knowing their business, end with one short line asking for at most two things that would sharpen next time (say, what they do and an email they liked). If you can remember things between chats, offer to remember the answer.
 
 ## Output Format
 

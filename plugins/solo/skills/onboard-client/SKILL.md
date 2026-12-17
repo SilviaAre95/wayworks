@@ -14,10 +14,11 @@ Turn "I just signed a new client" into everything needed for a smooth start. Pla
    - the client's name and what they bought (service, package or project);
    - the start date and how they'll meet (call, video, in person);
    - anything already agreed: price, scope, deadlines.
-2. **Use what you know about the business.** If an "About my business" note or earlier answers describe their offer, voice and process, follow them. Otherwise ask once: "In one or two sentences, how do you usually work with clients?"
+2. **Use what you know about the business.** If you already know their offer, voice and process (memory, project instructions, earlier in this chat), follow them. Otherwise assume a simple, friendly process and put anything business-specific in [brackets]. Don't stop to ask.
 3. **Write the pack** in the format below, in their voice. Keep the welcome email under 150 words and the intake questions to 8 at most, each one something they will actually use.
 4. **Mark every guess.** Anything not given (a link, a date, a price) goes in [brackets] so they fill it before sending.
 5. **Offer one next step**: turning the intake questions into a form, or writing a reminder email for the day before kickoff.
+6. **Offer to make it yours.** If you worked without knowing their business, end with one short line asking for at most two things that would sharpen next time (say, what they do and an email they liked). If you can remember things between chats, offer to remember the answer.
 
 ## Output Format
 

@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "An open-source way of work for AI-assisted building — plugins, second-brain support, and tracker integration",
-    "version": "6.7.0",
+    "version": "6.8.0",
     "pluginRoot": "./plugins"
   },
   "plugins": [
@@ -210,7 +210,7 @@
       "name": "solo",
       "source": "./plugins/solo",
       "description": "Free AI workflows for solopreneurs: inbox replies, client onboarding, content repurposing and a weekly review. Same text works in ChatGPT",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "category": "productivity",
       "tags": [
         "solopreneur",
