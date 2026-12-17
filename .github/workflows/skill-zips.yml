@@ -1,0 +1,44 @@
+# Publishes the solo workflows as upload-ready zips (one per skill) on the
+# rolling "solo-workflows" release, so people using ChatGPT can download a
+# file instead of copying text. Links in docs/solo.md point at
+# releases/download/solo-workflows/solo-<skill>.zip, which always serves the
+# latest upload.
+#
+# Not a required check: it runs only after merge, never on pull requests, so
+# .github/required-checks.txt does not list it.
+name: Skill zips
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "plugins/solo/skills/**"
+      - "scripts/build-skill-zips.sh"
+      - ".github/workflows/skill-zips.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: skill-zips
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Build and publish solo skill zips
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/build-skill-zips.sh solo dist
+      - name: Upload to the solo-workflows release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view solo-workflows >/dev/null 2>&1; then
+            gh release create solo-workflows \
+              --title "Solo workflows (upload-ready)" \
+              --notes "One zip per solo workflow, rebuilt from main whenever a workflow changes. Setup and usage: docs/solo.md." \
+              --latest=false
+          fi
+          gh release upload solo-workflows dist/*.zip --clobber

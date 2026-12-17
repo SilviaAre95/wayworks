@@ -49,7 +49,15 @@ Tip: in a Claude **Project**, put your note in the project's instructions or fil
 
 ## Step 2b: Use them in ChatGPT
 
-ChatGPT doesn't install plugins, so you give it the workflow's instructions instead. Do this once per workflow:
+ChatGPT doesn't install Claude plugins, but there are two ways to give it the same workflows.
+
+**Option 1: upload a file.** Some ChatGPT plans (business and team plans, at the time of writing) let you upload a skill as a zip file. If yours shows an option to upload a skill, download the workflow you want and upload it as it is, without unzipping it:
+
+[Inbox](https://github.com/SilviaAre95/wayworks/releases/download/solo-workflows/solo-inbox.zip) · [Onboard client](https://github.com/SilviaAre95/wayworks/releases/download/solo-workflows/solo-onboard-client.zip) · [Repurpose](https://github.com/SilviaAre95/wayworks/releases/download/solo-workflows/solo-repurpose.zip) · [Weekly review](https://github.com/SilviaAre95/wayworks/releases/download/solo-workflows/solo-weekly-review.zip)
+
+Then paste your "About my business" note at the start of your chat.
+
+**Option 2: copy and paste (works on every plan).** Do this once per workflow:
 
 1. In ChatGPT, create a **Project** (or a custom GPT) and name it after the workflow, for example "Inbox".
 2. Open the workflow's file: [Inbox](../plugins/solo/skills/inbox/SKILL.md) · [Onboard client](../plugins/solo/skills/onboard-client/SKILL.md) · [Repurpose](../plugins/solo/skills/repurpose/SKILL.md) · [Weekly review](../plugins/solo/skills/weekly-review/SKILL.md).
@@ -57,7 +65,17 @@ ChatGPT doesn't install plugins, so you give it the workflow's instructions inst
 4. Paste it into the project's **instructions**, and add your "About my business" note underneath.
 5. Start a chat in that project and say what you need, for example "here are today's emails" and paste them.
 
-The same files power the Claude version, so both stay in step whenever a workflow improves.
+The same files power the Claude version, so both stay in step whenever a workflow improves. The download links always serve the latest version.
+
+## Step 2c: Other AI tools (for developers)
+
+The workflows follow the open [Agent Skills](https://agentskills.io) format, so coding agents that read it (Codex, Cursor, GitHub Copilot and others) can install them with one command:
+
+```bash
+npx skills add SilviaAre95/wayworks --skill inbox
+```
+
+Run it once per workflow: `inbox`, `onboard-client`, `repurpose`, `weekly-review`. Leave out `--skill` to choose from every Wayworks skill instead.
 
 ## Good to know
 

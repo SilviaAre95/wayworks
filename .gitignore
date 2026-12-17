@@ -11,3 +11,6 @@
 .wayworks/
 .worktrees/
 .superpowers/
+
+# Generated skill zips (scripts/build-skill-zips.sh)
+dist/
