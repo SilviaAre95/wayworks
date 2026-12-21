@@ -12,6 +12,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); the marketplace 
 
 ---
 
+## [marketplace 6.9.0] — 2026-12-21
+
+### Added
+- **`solo` `1.2.0`**: `/solo:build-workflow` turns a repeat task the user describes (proposals, invoice follow-ups, bookings, client updates) into a reusable workflow in plain words, in the same shape as the other `solo` skills. It works first and asks later: business-specific details go in [brackets] instead of an interview. It tries the workflow once on the user's example, or on a sample it labels as such, and explains how to save it in a ChatGPT or Claude Project. Every workflow it writes carries the `solo` rules: it never sends, pays, deletes or books anything, and never invents a price, date or promise.
+- `docs/solo.md` lists the fifth workflow, with its download and copy links.
+
 ## [marketplace 6.8.0] — 2026-12-17
 
 ### Changed

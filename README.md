@@ -9,7 +9,7 @@ your agent plans, builds, reviews, tests, ships, and documents. You review and m
 
 [![marketplace](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FSilviaAre95%2Fwayworks%2Fmain%2F.claude-plugin%2Fmarketplace.json&query=%24.metadata.version&label=marketplace&color=6d28d9)](CHANGELOG.md)
 [![plugins](https://img.shields.io/badge/plugins-16-2563eb)](#-plugin-catalog)
-[![skills](https://img.shields.io/badge/skills-58-0891b2)](#-plugin-catalog)
+[![skills](https://img.shields.io/badge/skills-59-0891b2)](#-plugin-catalog)
 [![license](https://img.shields.io/github/license/SilviaAre95/wayworks?color=16a34a)](LICENSE)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-f59e0b)](CONTRIBUTING.md)
 
@@ -23,9 +23,9 @@ your agent plans, builds, reviews, tests, ships, and documents. You review and m
 
 - **For builders** — everything below: a gated pipeline that plans, builds, reviews, tests and ships code.
 - **For everyone** — the `everyday` plugin: research a topic and keep projects on one page, with no code, repo or tracker. [Start here](docs/start-here.md).
-- **For solopreneurs** — the free `solo` plugin: inbox, client onboarding, content repurposing and a weekly review, in Claude or ChatGPT. [Set it up](docs/solo.md).
+- **For solopreneurs** — the free `solo` plugin: inbox, client onboarding, content repurposing, a weekly review and a workflow builder, in Claude or ChatGPT. [Set it up](docs/solo.md).
 
-Every project lives in a linked triangle — **repo ↔ second brain ↔ tracker** — and every feature travels a gated pipeline where the agent cannot declare "done" until something measurable agrees. 16 plugins, 58 skills (5 of them stack profiles), 7 commands, and 2 sub-agents.
+Every project lives in a linked triangle — **repo ↔ second brain ↔ tracker** — and every feature travels a gated pipeline where the agent cannot declare "done" until something measurable agrees. 16 plugins, 59 skills (5 of them stack profiles), 7 commands, and 2 sub-agents.
 
 - `/shared:wayworks-init` — bootstrap a repo: plugin fleet, AGENTS.md header, verify gate
 - `/shared:wayworks-onboard` — link a project's triangle: repo ↔ second brain ↔ tracker
@@ -159,6 +159,7 @@ Self-contained, and written so each skill's instructions also work pasted into a
 | `/solo:onboard-client` | Welcome email, intake questions, kickoff agenda and first-week checklist for a new client |
 | `/solo:repurpose` | One post, talk or transcript into LinkedIn posts, a newsletter section and short-video scripts, nothing invented |
 | `/solo:weekly-review` | Five questions, one at a time, then a one-page review with next week's top 3 |
+| `/solo:build-workflow` | Turn a repeat task into a reusable workflow, test it once, and show how to save it in Claude or ChatGPT |
 
 </details>
 
