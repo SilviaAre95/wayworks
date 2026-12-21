@@ -1,7 +1,7 @@
 {
   "name": "solo",
-  "version": "1.1.0",
-  "description": "Free AI workflows for solopreneurs: inbox replies, client onboarding, content repurposing and a weekly review. Same text works in ChatGPT",
+  "version": "1.2.0",
+  "description": "Free AI workflows for solopreneurs: inbox replies, client onboarding, content repurposing, a weekly review, and a builder that turns any repeat task into a workflow. Same text works in ChatGPT",
   "author": {
     "name": "Silvia Arellano"
   },
